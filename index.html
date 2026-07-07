@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<script>/* тема применяется ДО отрисовки, чтобы не было белой вспышки */
+try{var t=localStorage.getItem("theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");document.documentElement.dataset.theme=t}catch(e){}</script>
+<title>Бортовая электроника и интерфейсы передачи данных — ЭЛКУС</title>
+<meta name="description" content="ЭЛКУС — разработка и производство плат сопряжения MIL-STD-1553B, ARINC 429, CAN, Ethernet. Санкт-Петербург, с 1991 года.">
+<link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+<link rel="icon" href="assets/img/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap&subset=cyrillic" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body class="home" data-root="" data-lang="ru">
+<div class="edge-decor edge-l" aria-hidden="true">
+<svg viewBox="0 0 150 1000" preserveAspectRatio="xMidYMid slice" fill="none">
+  <g class="edge-traces" stroke-linecap="round">
+    <path d="M25 -20 V150 l22 22 V400 l-22 22 V690 l14 14 V1020"/>
+    <path d="M65 -20 V240 l18 18 V520 l-18 18 V1020"/>
+    <path d="M105 -20 V110 l16 16 V350 l-16 16 V780 l10 10 V1020"/>
+  </g>
+  <g class="edge-nodes">
+    <circle cx="25" cy="150" r="4"/><circle cx="47" cy="400" r="4"/>
+    <circle cx="25" cy="690" r="4"/><circle cx="65" cy="240" r="4"/>
+    <circle cx="83" cy="520" r="4"/><circle cx="105" cy="110" r="4"/>
+    <circle cx="121" cy="350" r="4"/><circle cx="105" cy="780" r="4"/>
+  </g>
+</svg></div>
+<div class="edge-decor edge-r" aria-hidden="true">
+<svg viewBox="0 0 150 1000" preserveAspectRatio="xMidYMid slice" fill="none">
+  <g class="edge-traces" stroke-linecap="round">
+    <path d="M25 -20 V190 l22 22 V460 l-22 22 V740 l14 14 V1020"/>
+    <path d="M65 -20 V300 l18 18 V600 l-18 18 V1020"/>
+    <path d="M105 -20 V80 l16 16 V420 l-16 16 V850 l10 10 V1020"/>
+  </g>
+  <g class="edge-nodes">
+    <circle cx="25" cy="190" r="4"/><circle cx="47" cy="460" r="4"/>
+    <circle cx="25" cy="740" r="4"/><circle cx="65" cy="300" r="4"/>
+    <circle cx="83" cy="600" r="4"/><circle cx="105" cy="80" r="4"/>
+    <circle cx="121" cy="420" r="4"/><circle cx="105" cy="850" r="4"/>
+  </g>
+</svg></div>
+
+<header class="site-header" id="siteHeader">
+  <div class="container header-in">
+    <a class="logo" href="index.html" aria-label="ЭЛКУС">
+      <svg class="logo-mark" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+  <defs>
+    <linearGradient id="elg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2fbf66"/>
+      <stop offset="1" stop-color="#12472a"/>
+    </linearGradient>
+  </defs>
+  <rect x="13" y="13" width="22" height="22" rx="5.5" stroke="url(#elg)" stroke-width="2.2"/>
+  <rect x="16.4" y="16.4" width="15.2" height="15.2" rx="3.6" stroke="url(#elg)" stroke-width="1.3"/>
+  <path d="M25.4 18.6l-5.6 7.3h3.7l-2.4 5.6 6.6-8h-3.9l1.6-4.9z" fill="url(#elg)"/>
+  <g stroke="url(#elg)" stroke-width="1.8" stroke-linecap="round">
+    <path d="M19 13V8.5M24 13V6.5M29 13V8.5"/>
+    <path d="M19 35v4.5M24 35v6.5M29 35v4.5"/>
+    <path d="M13 19H8.5M13 24H6.5M13 29H8.5"/>
+    <path d="M35 19h4.5M35 24h6.5M35 29h4.5"/>
+  </g>
+  <g fill="url(#elg)">
+    <circle cx="19" cy="7" r="1.7"/><circle cx="24" cy="5" r="1.7"/><circle cx="29" cy="7" r="1.7"/>
+    <circle cx="19" cy="41" r="1.7"/><circle cx="24" cy="43" r="1.7"/><circle cx="29" cy="41" r="1.7"/>
+    <circle cx="7" cy="19" r="1.7"/><circle cx="5" cy="24" r="1.7"/><circle cx="7" cy="29" r="1.7"/>
+    <circle cx="41" cy="19" r="1.7"/><circle cx="43" cy="24" r="1.7"/><circle cx="41" cy="29" r="1.7"/>
+  </g>
+</svg>
+      <span class="logo-text">ЭЛКУС<small>электронная компания</small></span>
+    </a>
+    <nav class="main-nav" id="mainNav" aria-label="Основное меню">
+      <div class="nav-item has-mega ">
+        <button class="nav-link" aria-expanded="false">Продукция <svg class="chev" viewBox="0 0 12 8"><path d="M1 1l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+        <div class="mega">
+          <div class="mega-grid">
+            <div class="mega-col">
+              <a class="mega-title" href="boards.html">Платы</a>
+              <a href="boards/cat-mil-std-1553b.html">MIL-STD-1553B</a>
+<a href="boards/cat-repeaters-1553.html">Ретрансляторы MIL-STD-1553B</a>
+<a href="boards/cat-arinc-429.html">ARINC 429</a>
+<a href="boards/cat-can-bus.html">CAN-BUS</a>
+<a href="boards/cat-cpu-boards.html">Одноплатные компьютеры</a>
+<a href="boards/cat-ethernet.html">Оборудование для сетей Ethernet</a>
+<a href="boards/cat-rs232-rs485.html">RS232, RS485</a>
+<a href="boards/cat-io-boards.html">Платы ввода/вывода</a>
+<a href="boards/cat-power.html">Источники питания и вспомогательные платы</a>
+<a href="boards/cat-resolvers.html">Резольверы</a>
+            </div>
+            <div class="mega-col">
+              <a class="mega-title" href="pribors.html">Приборы и ПО</a>
+              <a href="pribors/test-mil.html">Тестеры MIL-STD-1553B</a>
+              <a href="pribors/test-arinc.html">Тестеры ARINC 429</a>
+              <a href="pribors/test-mkk.html">Тестер МКК</a>
+              <a href="soft.html">Драйверы и ПО</a>
+              <a class="mega-title mt" href="indicators.html">Индикаторы</a>
+              <a href="indicators/cat-kollimator.html">Индикаторы коллиматорные цифровые</a>
+<a href="indicators/cat-mft.html">Многофункциональные терминалы</a>
+            </div>
+            <div class="mega-col">
+              <a class="mega-title" href="komplect.html">Комплектующие</a>
+              <a href="komplect/cat-transceiver.html">Аналоговые приемопередатчики</a>
+<a href="komplect/cat-controllers.html">Коробки соединительные</a>
+<a href="komplect/cat-fider-cables.html">Фрагменты кабелей</a>
+<a href="komplect/cat-magistral-cables.html">Фрагменты кабелей линейные</a>
+<a href="komplect/cat-germo.html">Гермопереходники</a>
+<a href="komplect/cat-zaglush.html">Заглушки кабельные</a>
+<a href="komplect/cat-lab-cables.html">Лабораторные наборы кабелей (для подключения к осциллографу через соединитель GB-101D)</a>
+<a href="komplect/cat-distance.html">Устройства дистанционного переключения</a>
+            </div>
+            <div class="mega-col mega-aside">
+              <a class="mega-title" href="price.html">Прайс-лист</a>
+              <p>Актуальные цены на всю продукцию — по запросу.</p>
+              <a class="btn btn-sm" href="contact.html">Запросить цены</a>
+              <a class="mega-title mt" href="gosttest.html">Тестирование по ГОСТ Р 51765-2001 →</a>
+              <p>Испытания устройств сторонних организаций на соответствие ГОСТ Р 52070-2003 (MIL-STD-1553B).</p>
+            </div>
+          </div></div>
+      </div>
+      
+      <div class="nav-item has-drop ">
+        <button class="nav-link" aria-expanded="false">О компании <svg class="chev" viewBox="0 0 12 8"><path d="M1 1l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+        <div class="drop">
+          <a href="about.html">О компании</a>
+          <a href="museum.html">Музей ретро-электроники</a>
+          <a href="blago.html">Благотворительность</a>
+        </div>
+      </div>
+      <a class="nav-link " href="news.html">Новости</a>
+      <a class="nav-link " href="soft.html">Soft</a>
+      <div class="nav-item has-drop ">
+        <button class="nav-link" aria-expanded="false">Статьи <svg class="chev" viewBox="0 0 12 8"><path d="M1 1l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+        <div class="drop">
+          <a href="mil-std-1553b-cap.html">MIL-STD-1553B</a>
+          <a href="arinc-cap.html">ARINC 429</a>
+          <a href="can-cap.html">CAN-BUS</a>
+          <a href="other-cap.html">Разное</a>
+        </div>
+      </div>
+      <div class="nav-item has-drop ">
+        <button class="nav-link" aria-expanded="false">Вопросы <svg class="chev" viewBox="0 0 12 8"><path d="M1 1l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+        <div class="drop">
+          <a href="mil-std-1553b-faq.html">MIL-STD-1553B</a>
+          <a href="arinc-faq.html">ARINC 429</a>
+          <a href="can-faq.html">CAN-BUS</a>
+        </div>
+      </div>
+      <a class="nav-link " href="contact.html">Контакты</a>
+      <a class="nav-link nav-lang" href="en/index.html" title="English version">EN</a>
+    </nav>
+    <button class="icon-btn" id="searchBtn" aria-label="Поиск" title="Поиск (Ctrl+K)">
+      <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="9" cy="9" r="6" stroke="currentColor" stroke-width="2"/><path d="M13.5 13.5L18 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+    <button class="icon-btn" id="themeToggle" aria-label="Переключить тему" title="Переключить тему">
+      <svg class="ic-moon" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M17 11.5A7.5 7.5 0 018.5 3 7.5 7.5 0 1017 11.5z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+      <svg class="ic-sun" viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="4" stroke="currentColor" stroke-width="2"/><path d="M10 1.5v2M10 16.5v2M18.5 10h-2M3.5 10h-2M16 4l-1.4 1.4M5.4 14.6L4 16M16 16l-1.4-1.4M5.4 5.4L4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+    <a class="header-phone" href="tel:+78126101884">
+      <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 3h3l1.5 4L6.7 8.7a12 12 0 004.6 4.6L13 11.5l4 1.5v3a2 2 0 01-2 2A13 13 0 013 5a2 2 0 011-2z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+      +7 (812) 610-18-84
+    </a>
+    <button class="burger" id="burger" aria-label="Основное меню" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+
+<main id="content">
+
+<section class="hero">
+  <div class="hero-bg" aria-hidden="true">
+    <svg class="circuit" viewBox="0 0 1200 600" preserveAspectRatio="xMidYMid slice">
+      <g class="traces" fill="none" stroke-linecap="round">
+        <path d="M-50 120 H300 l40 40 H620 l30 -30 H980 l40 40 H1250"/>
+        <path d="M-50 300 H180 l50 -50 H520 l40 40 H900 l30 -30 H1250"/>
+        <path d="M-50 480 H260 l30 -30 H700 l40 40 H1080 l30 -30 H1250"/>
+        <path d="M200 -20 V150 l40 40 V400 l-30 30 V620"/>
+        <path d="M600 -20 V100 l-40 40 V350 l30 30 V620"/>
+        <path d="M1000 -20 V180 l40 40 V450 l-30 30 V620"/>
+      </g>
+      <g class="nodes">
+        <circle cx="300" cy="120" r="5"/><circle cx="620" cy="160" r="5"/>
+        <circle cx="980" cy="130" r="5"/><circle cx="180" cy="300" r="5"/>
+        <circle cx="520" cy="250" r="5"/><circle cx="900" cy="290" r="5"/>
+        <circle cx="260" cy="480" r="5"/><circle cx="700" cy="450" r="5"/>
+        <circle cx="1080" cy="490" r="5"/>
+      </g>
+    </svg>
+  </div>
+  <div class="container hero-in">
+    <p class="hero-eyebrow reveal">Санкт-Петербург · с 1991 года</p>
+    <h1 class="reveal" style="--d:80ms">Бортовая электроника<br>и интерфейсы передачи данных</h1>
+    <p class="hero-sub reveal" style="--d:160ms">Разработка и производство плат сопряжения, приборов и комплектующих для авиационных и промышленных систем управления.</p>
+    <div class="hero-chips reveal" style="--d:240ms"><span class='chip'>MIL-STD-1553B</span><span class='chip'>ГОСТ Р 52070-2003</span><span class='chip'>ARINC 429</span><span class='chip'>ARINC 708</span><span class='chip'>ARINC 818</span><span class='chip'>CAN-BUS</span><span class='chip'>Ethernet</span><span class='chip'>RS-232/422/485</span></div>
+    <div class="hero-actions reveal" style="--d:320ms">
+      <a class="btn btn-lg" href="boards.html">Каталог продукции</a>
+      <a class="btn btn-lg btn-ghost" href="contact.html">Связаться с нами</a>
+    </div>
+  </div>
+  <div class="container hero-stats reveal" style="--d:400ms">
+    <div class="stat"><b data-count="35">35</b><span>лет разработки<br>и производства</span></div>
+    <div class="stat"><b data-count="193">193</b><span>изделий<br>в каталоге</span></div>
+    <div class="stat"><b>ISO&nbsp;9001</b><span>полный цикл производства<br>по ГОСТ Р ИСО 9001-2015</span></div>
+    <div class="stat"><b>СНГ</b><span>ведущее предприятие<br>по MIL-STD-1553B</span></div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Продукция</span>
+      <h2>Четыре направления</h2>
+    </div>
+    <div class="dir-grid">
+<a class="dir-card reveal" style="--d:0ms" href="boards.html">
+  <div class="dir-icon"><svg viewBox="0 0 48 48" fill="none"><rect x="6" y="10" width="36" height="28" rx="3" stroke="currentColor" stroke-width="2.4"/><rect x="12" y="16" width="10" height="8" rx="1.5" stroke="currentColor" stroke-width="2.2"/><path d="M28 17h8M28 22h8M12 30h24" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M14 6v4M22 6v4M30 6v4M38 6v4" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></div>
+  <h3>Платы</h3>
+  <p>Платы сопряжения с MIL-STD-1553B, ARINC 429, CAN, Ethernet, одноплатные компьютеры и платы ввода/вывода</p>
+  <span class="dir-more">Смотреть каталог <span aria-hidden="true">→</span></span>
+</a>
+<a class="dir-card reveal" style="--d:70ms" href="pribors.html">
+  <div class="dir-icon"><svg viewBox="0 0 48 48" fill="none"><rect x="5" y="8" width="38" height="26" rx="3" stroke="currentColor" stroke-width="2.4"/><path d="M11 24l5-8 5 12 4-16 5 12h7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M18 40h12M24 34v6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></div>
+  <h3>Приборы и ПО</h3>
+  <p>Тестеры интерфейсов, пульты контроля и программное обеспечение</p>
+  <span class="dir-more">Смотреть каталог <span aria-hidden="true">→</span></span>
+</a>
+<a class="dir-card reveal" style="--d:140ms" href="indicators.html">
+  <div class="dir-icon"><svg viewBox="0 0 48 48" fill="none"><rect x="6" y="8" width="36" height="24" rx="3" stroke="currentColor" stroke-width="2.4"/><path d="M13 26v-6M20 26V15M27 26v-8M34 26V18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><path d="M16 40h16M24 32v8" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></div>
+  <h3>Индикаторы</h3>
+  <p>Коллиматорные индикаторы и многофункциональные табло</p>
+  <span class="dir-more">Смотреть каталог <span aria-hidden="true">→</span></span>
+</a>
+<a class="dir-card reveal" style="--d:210ms" href="komplect.html">
+  <div class="dir-icon"><svg viewBox="0 0 48 48" fill="none"><path d="M20 6h8v6.2a12 12 0 013.8 2.2l5.4-3.1 4 6.9-5.4 3.1a12.2 12.2 0 010 4.4l5.4 3.1-4 6.9-5.4-3.1a12 12 0 01-3.8 2.2V41h-8v-6.2a12 12 0 01-3.8-2.2l-5.4 3.1-4-6.9 5.4-3.1a12.2 12.2 0 010-4.4l-5.4-3.1 4-6.9 5.4 3.1a12 12 0 013.8-2.2V6z" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><circle cx="24" cy="23.5" r="5" stroke="currentColor" stroke-width="2.2"/></svg></div>
+  <h3>Комплектующие</h3>
+  <p>Приёмопередатчики, контроллеры, кабели и монтажные принадлежности</p>
+  <span class="dir-more">Смотреть каталог <span aria-hidden="true">→</span></span>
+</a></div>
+    
+    <a class="service-band reveal" href="gosttest.html">
+      <div class="service-icon" aria-hidden="true">
+        <svg viewBox="0 0 48 48" fill="none"><path d="M24 4l16 6v12c0 10-6.6 17.4-16 22-9.4-4.6-16-12-16-22V10l16-6z" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><path d="M16.5 24.5l5 5 10-11" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <div class="service-text">
+        <h3>Тестирование по ГОСТ Р 51765-2001</h3>
+        <p>Проводим испытания устройств сторонних организаций на соответствие
+        ГОСТ Р 52070-2003 (MIL-STD-1553B) — по собственной методике, с подробным протоколом.</p>
+      </div>
+      <span class="service-more">Подробнее <span aria-hidden="true">→</span></span>
+    </a>
+  </div>
+</section>
+
+<section class="section section-tint">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Каталог</span>
+      <h2>Популярные изделия</h2>
+    </div>
+    <div class="feat-grid">
+<a class="feat-card reveal" style="--d:0ms" href="boards/ta1-pci.html">
+  <div class="feat-img"><img src="assets/img/mil-std_ta1-pci.jpg" alt="TA1-PCI" loading="lazy"></div>
+  <h3>TA1-PCI</h3>
+  <p>Модуль IBM PC/AT с резервированным каналом MIL-STD-1553B</p>
+</a>
+<a class="feat-card reveal" style="--d:70ms" href="boards/mzp-lx800.html">
+  <div class="feat-img"><img src="assets/img/mil-std_mzp-lx800.jpg" alt="МЦП-LX800" loading="lazy"></div>
+  <h3>МЦП-LX800</h3>
+  <p>Одноплатный компьютер PC/104-Plus на AMD Geode LX800</p>
+</a>
+<a class="feat-card reveal" style="--d:140ms" href="boards/esw-104.html">
+  <div class="feat-img"><img src="assets/img/ethernet_esw-104_1.jpg" alt="ESW-104" loading="lazy"></div>
+  <h3>ESW-104</h3>
+  <p>Коммутатор Ethernet в формате PC/104</p>
+</a>
+<a class="feat-card reveal" style="--d:210ms" href="boards/can-200pci.html">
+  <div class="feat-img"><img src="assets/img/can_can-200pci.jpg" alt="CAN-200PCI" loading="lazy"></div>
+  <h3>CAN-200PCI</h3>
+  <p>Плата сопряжения с CAN-BUS для шины PCI</p>
+</a></div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container about-split">
+    <div class="reveal">
+      <span class="eyebrow">О компании</span>
+      <h2>От лаборатории ЛЭТИ —<br>к ведущему производителю</h2>
+      
+      <p>Предприятие сформировалось на базе отраслевой научно-исследовательской
+      лаборатории Санкт-Петербургского государственного электротехнического
+      университета (ЛЭТИ). С 1991 года коллектив разрабатывает и производит модули
+      сопряжения с мультиплексным каналом MIL-STD-1553B и сегодня является ведущим
+      предприятием по этому направлению в СНГ.</p>
+      <p>Платы выпускаются в конструктивах IBM PC, PC/104, PC/104-Plus, PMC, XMC,
+      3U OpenVPX, Евромеханика 3U/6U и других — в полном соответствии с международными
+      стандартами по интерфейсам, надёжности и качеству.</p>
+      <a class="btn" href="about.html">Подробнее о компании</a>
+    </div>
+    <div class="about-facts reveal" style="--d:120ms">
+      <div class="fact"><b>1991</b><span>начало разработки модулей MIL-STD-1553B</span></div>
+      <div class="fact"><b>ЛЭТИ</b><span>научная школа: первые в СССР публикации по мультиплексным каналам</span></div>
+      <div class="fact"><b>ГОСТ</b><span>тестирование ОУ по ГОСТ Р 51765-2001</span></div>
+      <div class="fact"><b>ПО</b><span>драйверы для DOS, Windows, Linux, QNX</span></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<section class="cta-band reveal">
+  <div class="container cta-in">
+    <div>
+      <h2>Поможем подобрать решение</h2>
+      <p>Расскажите о вашей задаче — подберём платы и приборы под ваш проект.</p>
+    </div>
+    <div class="cta-actions">
+      <a class="btn btn-light" href="mailto:mail@elcus.ru">Написать на mail@elcus.ru</a>
+      <a class="btn btn-ghost-light" href="tel:+78126101884">+7 (812) 610-18-84</a>
+    </div>
+  </div>
+</section>
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-col footer-brand">
+      <div class="logo logo-inv">
+        <svg class="logo-mark" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+  <defs>
+    <linearGradient id="elgf" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#d9f4e3"/>
+      <stop offset="1" stop-color="#8fdcab"/>
+    </linearGradient>
+  </defs>
+  <rect x="13" y="13" width="22" height="22" rx="5.5" stroke="url(#elgf)" stroke-width="2.2"/>
+  <rect x="16.4" y="16.4" width="15.2" height="15.2" rx="3.6" stroke="url(#elgf)" stroke-width="1.3"/>
+  <path d="M25.4 18.6l-5.6 7.3h3.7l-2.4 5.6 6.6-8h-3.9l1.6-4.9z" fill="url(#elgf)"/>
+  <g stroke="url(#elgf)" stroke-width="1.8" stroke-linecap="round">
+    <path d="M19 13V8.5M24 13V6.5M29 13V8.5"/>
+    <path d="M19 35v4.5M24 35v6.5M29 35v4.5"/>
+    <path d="M13 19H8.5M13 24H6.5M13 29H8.5"/>
+    <path d="M35 19h4.5M35 24h6.5M35 29h4.5"/>
+  </g>
+  <g fill="url(#elgf)">
+    <circle cx="19" cy="7" r="1.7"/><circle cx="24" cy="5" r="1.7"/><circle cx="29" cy="7" r="1.7"/>
+    <circle cx="19" cy="41" r="1.7"/><circle cx="24" cy="43" r="1.7"/><circle cx="29" cy="41" r="1.7"/>
+    <circle cx="7" cy="19" r="1.7"/><circle cx="5" cy="24" r="1.7"/><circle cx="7" cy="29" r="1.7"/>
+    <circle cx="41" cy="19" r="1.7"/><circle cx="43" cy="24" r="1.7"/><circle cx="41" cy="29" r="1.7"/>
+  </g>
+</svg>
+        <span class="logo-text">ЭЛКУС<small>электронная компания</small></span>
+      </div>
+      <p>Интерфейсные устройства, платы, контроллеры и принадлежности индустриальных, бортовых и встроенных систем управления, контроля и сбора данных.</p>
+      <p class="f-since">Разработка и производство с 1991 года · Санкт-Петербург</p>
+    </div>
+    <div class="footer-col">
+      <h4>Продукция</h4>
+      <a href="boards.html">Платы</a>
+      <a href="pribors.html">Приборы и ПО</a>
+      <a href="komplect.html">Комплектующие</a>
+      <a href="price.html">Прайс-лист</a>
+      <a href="indicators.html">Индикаторы</a><a href="gosttest.html">Тестирование по ГОСТ Р 51765-2001</a>
+    </div>
+    <div class="footer-col">
+      <h4>Информация</h4>
+      <a href="about.html">О компании</a>
+      <a href="news.html">Новости</a>
+      <a href="soft.html">Программное обеспечение</a>
+      <a href="links.html">Ссылки</a>
+      <a href="sitemap.html">Карта сайта</a>
+      <a href="museum.html">Музей ретро-электроники</a>
+    </div>
+    <div class="footer-col footer-contacts">
+      <h4>Контакты</h4>
+      <p>196128, Россия, г. Санкт-Петербург, Московский район, ул. Благодатная, д. 10, стр. 1</p>
+      <p><a href="tel:+78126101884">+7 (812) 610-18-84</a> (многоканальный)</p>
+      <p><a href="mailto:mail@elcus.ru">mail@elcus.ru</a></p>
+      <p class="muted">Пн–Чт 8:00–17:00, Пт 8:00–14:30 (мск)</p>
+    </div>
+  </div>
+  <div class="container footer-bottom">
+    <span><svg class="tree-mark" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 1.5l4.5 6.5h-2.2l4 5.8h-2.6l4.3 6.2h-7v3h-2v-3H4l4.3-6.2H5.7l4-5.8H7.5z"/></svg> © 1991–2026 АО «Электронная компания «Элкус»</span>
+    <span class="muted">Концепт визуального обновления сайта</span>
+  </div>
+</footer>
+<button class="to-top" id="toTop" aria-label="Наверх"><svg viewBox="0 0 16 16"><path d="M8 13V3M3.5 7.5L8 3l4.5 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+
+<script src="assets/main.js"></script>
+</body>
+</html>

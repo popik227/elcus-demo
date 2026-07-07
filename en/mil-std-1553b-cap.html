@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<script>/* тема применяется ДО отрисовки, чтобы не было белой вспышки */
+try{var t=localStorage.getItem("theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");document.documentElement.dataset.theme=t}catch(e){}</script>
+<title>Articles: MIL-STD-1553B — ELCUS</title>
+<meta name="description" content="Articles: MIL-STD-1553B">
+<link rel="icon" type="image/svg+xml" href="../assets/img/favicon.svg">
+<link rel="icon" href="../assets/img/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap&subset=cyrillic" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body class="" data-root="../" data-lang="en">
+<div class="edge-decor edge-l" aria-hidden="true">
+<svg viewBox="0 0 150 1000" preserveAspectRatio="xMidYMid slice" fill="none">
+  <g class="edge-traces" stroke-linecap="round">
+    <path d="M25 -20 V150 l22 22 V400 l-22 22 V690 l14 14 V1020"/>
+    <path d="M65 -20 V240 l18 18 V520 l-18 18 V1020"/>
+    <path d="M105 -20 V110 l16 16 V350 l-16 16 V780 l10 10 V1020"/>
+  </g>
+  <g class="edge-nodes">
+    <circle cx="25" cy="150" r="4"/><circle cx="47" cy="400" r="4"/>
+    <circle cx="25" cy="690" r="4"/><circle cx="65" cy="240" r="4"/>
+    <circle cx="83" cy="520" r="4"/><circle cx="105" cy="110" r="4"/>
+    <circle cx="121" cy="350" r="4"/><circle cx="105" cy="780" r="4"/>
+  </g>
+</svg></div>
+<div class="edge-decor edge-r" aria-hidden="true">
+<svg viewBox="0 0 150 1000" preserveAspectRatio="xMidYMid slice" fill="none">
+  <g class="edge-traces" stroke-linecap="round">
+    <path d="M25 -20 V190 l22 22 V460 l-22 22 V740 l14 14 V1020"/>
+    <path d="M65 -20 V300 l18 18 V600 l-18 18 V1020"/>
+    <path d="M105 -20 V80 l16 16 V420 l-16 16 V850 l10 10 V1020"/>
+  </g>
+  <g class="edge-nodes">
+    <circle cx="25" cy="190" r="4"/><circle cx="47" cy="460" r="4"/>
+    <circle cx="25" cy="740" r="4"/><circle cx="65" cy="300" r="4"/>
+    <circle cx="83" cy="600" r="4"/><circle cx="105" cy="80" r="4"/>
+    <circle cx="121" cy="420" r="4"/><circle cx="105" cy="850" r="4"/>
+  </g>
+</svg></div>
+
+<header class="site-header" id="siteHeader">
+  <div class="container header-in">
+    <a class="logo" href="index.html" aria-label="ELCUS">
+      <svg class="logo-mark" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+  <defs>
+    <linearGradient id="elg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2fbf66"/>
+      <stop offset="1" stop-color="#12472a"/>
+    </linearGradient>
+  </defs>
+  <rect x="13" y="13" width="22" height="22" rx="5.5" stroke="url(#elg)" stroke-width="2.2"/>
+  <rect x="16.4" y="16.4" width="15.2" height="15.2" rx="3.6" stroke="url(#elg)" stroke-width="1.3"/>
+  <path d="M25.4 18.6l-5.6 7.3h3.7l-2.4 5.6 6.6-8h-3.9l1.6-4.9z" fill="url(#elg)"/>
+  <g stroke="url(#elg)" stroke-width="1.8" stroke-linecap="round">
+    <path d="M19 13V8.5M24 13V6.5M29 13V8.5"/>
+    <path d="M19 35v4.5M24 35v6.5M29 35v4.5"/>
+    <path d="M13 19H8.5M13 24H6.5M13 29H8.5"/>
+    <path d="M35 19h4.5M35 24h6.5M35 29h4.5"/>
+  </g>
+  <g fill="url(#elg)">
+    <circle cx="19" cy="7" r="1.7"/><circle cx="24" cy="5" r="1.7"/><circle cx="29" cy="7" r="1.7"/>
+    <circle cx="19" cy="41" r="1.7"/><circle cx="24" cy="43" r="1.7"/><circle cx="29" cy="41" r="1.7"/>
+    <circle cx="7" cy="19" r="1.7"/><circle cx="5" cy="24" r="1.7"/><circle cx="7" cy="29" r="1.7"/>
+    <circle cx="41" cy="19" r="1.7"/><circle cx="43" cy="24" r="1.7"/><circle cx="41" cy="29" r="1.7"/>
+  </g>
+</svg>
+      <span class="logo-text">ELCUS<small>electronic company</small></span>
+    </a>
+    <nav class="main-nav" id="mainNav" aria-label="Main menu">
+      <div class="nav-item has-mega ">
+        <button class="nav-link" aria-expanded="false">Products <svg class="chev" viewBox="0 0 12 8"><path d="M1 1l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+        <div class="mega">
+          <div class="mega-grid mega-grid-en">
+            <div class="mega-col">
+              <a class="mega-title" href="boards.html">Boards</a>
+              <a href="boards/cat-mil-std-1553b.html">MIL-STD-1553B</a>
+<a href="boards/cat-arinc-429.html">ARINC 429</a>
+<a href="boards/cat-can-bus.html">CAN</a>
+<a href="boards/cat-ethernet.html">Ethernet</a>
+<a href="boards/cat-processor-units.html">Processor units</a>
+<a href="boards/cat-io-cards.html">I/O cards</a>
+<a href="boards/cat-assistance.html">Assistance cards</a>
+<a href="boards/cat-motion-feedback.html">Motion feedback</a>
+            </div>
+            <div class="mega-col">
+              <a class="mega-title" href="pribors.html">Devices & Software</a>
+              <a href="pribors/test-mil.html">MIL-STD-1553B testers</a>
+              <a href="pribors/test-arinc.html">ARINC 429 testers</a>
+              <a href="pribors/test-mkk.html">MKK tester</a>
+              <a href="soft.html">Drivers & software</a>
+              <a class="mega-title mt" href="komplect.html">Accessories</a>
+              <a href="komplect/transceiver.html">Transceivers MIL-STD-1553B</a>
+              <a href="komplect/kc.html">Connection boxes</a>
+            </div>
+            <div class="mega-col mega-aside">
+              <a class="mega-title" href="price.html">Price list</a>
+              <p>Current prices for all products — on request.</p>
+              <a class="btn btn-sm" href="contact.html">Request prices</a>
+            </div>
+          </div></div>
+      </div>
+      <a class="nav-link " href="about.html">About</a>
+      <a class="nav-link " href="news.html">News</a>
+      <a class="nav-link " href="soft.html">Soft</a>
+      <div class="nav-item has-drop is-active">
+        <button class="nav-link" aria-expanded="false">Articles <svg class="chev" viewBox="0 0 12 8"><path d="M1 1l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+        <div class="drop">
+          <a href="mil-std-1553b-cap.html">MIL-STD-1553B</a>
+          <a href="arinc-cap.html">ARINC 429</a>
+          <a href="can-cap.html">CAN-BUS</a>
+          <a href="other-cap.html">Miscellaneous</a>
+        </div>
+      </div>
+      <div class="nav-item has-drop ">
+        <button class="nav-link" aria-expanded="false">FAQ <svg class="chev" viewBox="0 0 12 8"><path d="M1 1l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+        <div class="drop">
+          <a href="mil-std-1553b-faq.html">MIL-STD-1553B</a>
+          <a href="arinc-faq.html">ARINC 429</a>
+          <a href="can-faq.html">CAN-BUS</a>
+        </div>
+      </div>
+      <a class="nav-link " href="contact.html">Contact</a>
+      <a class="nav-link nav-lang" href="../mil-std-1553b-cap.html" title="Русская версия">RU</a>
+    </nav>
+    <button class="icon-btn" id="searchBtn" aria-label="Search" title="Search (Ctrl+K)">
+      <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="9" cy="9" r="6" stroke="currentColor" stroke-width="2"/><path d="M13.5 13.5L18 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+    <button class="icon-btn" id="themeToggle" aria-label="Toggle theme" title="Toggle theme">
+      <svg class="ic-moon" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M17 11.5A7.5 7.5 0 018.5 3 7.5 7.5 0 1017 11.5z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+      <svg class="ic-sun" viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="4" stroke="currentColor" stroke-width="2"/><path d="M10 1.5v2M10 16.5v2M18.5 10h-2M3.5 10h-2M16 4l-1.4 1.4M5.4 14.6L4 16M16 16l-1.4-1.4M5.4 5.4L4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+    <a class="header-phone" href="tel:+78126101884">
+      <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 3h3l1.5 4L6.7 8.7a12 12 0 004.6 4.6L13 11.5l4 1.5v3a2 2 0 01-2 2A13 13 0 013 5a2 2 0 011-2z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+      +7 (812) 610-18-84
+    </a>
+    <button class="burger" id="burger" aria-label="Main menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<nav class="crumbs container" aria-label="Breadcrumbs"><a href="index.html">Home</a><svg class="crumb-sep" viewBox="0 0 8 12" aria-hidden="true"><path d="M1 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span>Articles: MIL-STD-1553B</span></nav>
+<main id="content">
+
+<section class="page-head">
+  <div class="container">
+    <h1>Articles: MIL-STD-1553B</h1>
+  </div>
+</section>
+<div class="container narrow">
+  <article class="prose reveal"><div class="cell">
+</div><div class="cell">
+<a href="sitemap.html">[Site map]</a> <a href="news.html">[News]</a> <a href="boards.html">[Cards]</a> <a href="pribors.html">[Devices]</a> <a href="komplect.html">[Accessories]</a> <a href="price.html">[Prices]</a> <a href="soft.html">[Soft]</a> <a href="contact.html">[Contact]</a></div></article>
+</div>
+</main>
+
+<section class="cta-band reveal">
+  <div class="container cta-in">
+    <div>
+      <h2>We will help you find a solution</h2>
+      <p>Tell us about your task — we will select boards and devices for your project.</p>
+    </div>
+    <div class="cta-actions">
+      <a class="btn btn-light" href="mailto:mail@elcus.ru">Write to mail@elcus.ru</a>
+      <a class="btn btn-ghost-light" href="tel:+78126101884">+7 (812) 610-18-84</a>
+    </div>
+  </div>
+</section>
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-col footer-brand">
+      <div class="logo logo-inv">
+        <svg class="logo-mark" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+  <defs>
+    <linearGradient id="elgf" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#d9f4e3"/>
+      <stop offset="1" stop-color="#8fdcab"/>
+    </linearGradient>
+  </defs>
+  <rect x="13" y="13" width="22" height="22" rx="5.5" stroke="url(#elgf)" stroke-width="2.2"/>
+  <rect x="16.4" y="16.4" width="15.2" height="15.2" rx="3.6" stroke="url(#elgf)" stroke-width="1.3"/>
+  <path d="M25.4 18.6l-5.6 7.3h3.7l-2.4 5.6 6.6-8h-3.9l1.6-4.9z" fill="url(#elgf)"/>
+  <g stroke="url(#elgf)" stroke-width="1.8" stroke-linecap="round">
+    <path d="M19 13V8.5M24 13V6.5M29 13V8.5"/>
+    <path d="M19 35v4.5M24 35v6.5M29 35v4.5"/>
+    <path d="M13 19H8.5M13 24H6.5M13 29H8.5"/>
+    <path d="M35 19h4.5M35 24h6.5M35 29h4.5"/>
+  </g>
+  <g fill="url(#elgf)">
+    <circle cx="19" cy="7" r="1.7"/><circle cx="24" cy="5" r="1.7"/><circle cx="29" cy="7" r="1.7"/>
+    <circle cx="19" cy="41" r="1.7"/><circle cx="24" cy="43" r="1.7"/><circle cx="29" cy="41" r="1.7"/>
+    <circle cx="7" cy="19" r="1.7"/><circle cx="5" cy="24" r="1.7"/><circle cx="7" cy="29" r="1.7"/>
+    <circle cx="41" cy="19" r="1.7"/><circle cx="43" cy="24" r="1.7"/><circle cx="41" cy="29" r="1.7"/>
+  </g>
+</svg>
+        <span class="logo-text">ELCUS<small>electronic company</small></span>
+      </div>
+      <p>Interface devices, boards, controllers and accessories for industrial, airborne and embedded control, monitoring and data acquisition systems.</p>
+      <p class="f-since">Development and production since 1991 · Saint-Petersburg, Russia</p>
+    </div>
+    <div class="footer-col">
+      <h4>Products</h4>
+      <a href="boards.html">Boards</a>
+      <a href="pribors.html">Devices & Software</a>
+      <a href="komplect.html">Accessories</a>
+      <a href="price.html">Price list</a>
+      
+    </div>
+    <div class="footer-col">
+      <h4>Information</h4>
+      <a href="about.html">About</a>
+      <a href="news.html">News</a>
+      <a href="soft.html">Software</a>
+      <a href="links.html">Links</a>
+      <a href="sitemap.html">Site map</a>
+      
+    </div>
+    <div class="footer-col footer-contacts">
+      <h4>Contact</h4>
+      <p>196128, Russia, Saint-Petersburg, Blagodatnaya ul. 10, bld. 1</p>
+      <p><a href="tel:+78126101884">+7 (812) 610-18-84</a> (multichannel)</p>
+      <p><a href="mailto:mail@elcus.ru">mail@elcus.ru</a></p>
+      <p class="muted">Mon–Thu 8:00–17:00, Fri 8:00–14:30 (MSK)</p>
+    </div>
+  </div>
+  <div class="container footer-bottom">
+    <span><svg class="tree-mark" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 1.5l4.5 6.5h-2.2l4 5.8h-2.6l4.3 6.2h-7v3h-2v-3H4l4.3-6.2H5.7l4-5.8H7.5z"/></svg> © 1991–2026 ELCUS Electronic Company JSC</span>
+    <span class="muted">Website visual redesign concept</span>
+  </div>
+</footer>
+<button class="to-top" id="toTop" aria-label="Back to top"><svg viewBox="0 0 16 16"><path d="M8 13V3M3.5 7.5L8 3l4.5 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+
+<script src="../assets/main.js"></script>
+</body>
+</html>

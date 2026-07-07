@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<script>/* тема применяется ДО отрисовки, чтобы не было белой вспышки */
+try{var t=localStorage.getItem("theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");document.documentElement.dataset.theme=t}catch(e){}</script>
+<title>Музей ретро-электроники — ЭЛКУС</title>
+<meta name="description" content="Музей ретро-электроники">
+<link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+<link rel="icon" href="assets/img/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap&subset=cyrillic" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body class="" data-root="" data-lang="ru">
+<div class="edge-decor edge-l" aria-hidden="true">
+<svg viewBox="0 0 150 1000" preserveAspectRatio="xMidYMid slice" fill="none">
+  <g class="edge-traces" stroke-linecap="round">
+    <path d="M25 -20 V150 l22 22 V400 l-22 22 V690 l14 14 V1020"/>
+    <path d="M65 -20 V240 l18 18 V520 l-18 18 V1020"/>
+    <path d="M105 -20 V110 l16 16 V350 l-16 16 V780 l10 10 V1020"/>
+  </g>
+  <g class="edge-nodes">
+    <circle cx="25" cy="150" r="4"/><circle cx="47" cy="400" r="4"/>
+    <circle cx="25" cy="690" r="4"/><circle cx="65" cy="240" r="4"/>
+    <circle cx="83" cy="520" r="4"/><circle cx="105" cy="110" r="4"/>
+    <circle cx="121" cy="350" r="4"/><circle cx="105" cy="780" r="4"/>
+  </g>
+</svg></div>
+<div class="edge-decor edge-r" aria-hidden="true">
+<svg viewBox="0 0 150 1000" preserveAspectRatio="xMidYMid slice" fill="none">
+  <g class="edge-traces" stroke-linecap="round">
+    <path d="M25 -20 V190 l22 22 V460 l-22 22 V740 l14 14 V1020"/>
+    <path d="M65 -20 V300 l18 18 V600 l-18 18 V1020"/>
+    <path d="M105 -20 V80 l16 16 V420 l-16 16 V850 l10 10 V1020"/>
+  </g>
+  <g class="edge-nodes">
+    <circle cx="25" cy="190" r="4"/><circle cx="47" cy="460" r="4"/>
+    <circle cx="25" cy="740" r="4"/><circle cx="65" cy="300" r="4"/>
+    <circle cx="83" cy="600" r="4"/><circle cx="105" cy="80" r="4"/>
+    <circle cx="121" cy="420" r="4"/><circle cx="105" cy="850" r="4"/>
+  </g>
+</svg></div>
+
+<header class="site-header" id="siteHeader">
+  <div class="container header-in">
+    <a class="logo" href="index.html" aria-label="ЭЛКУС">
+      <svg class="logo-mark" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+  <defs>
+    <linearGradient id="elg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2fbf66"/>
+      <stop offset="1" stop-color="#12472a"/>
+    </linearGradient>
+  </defs>
+  <rect x="13" y="13" width="22" height="22" rx="5.5" stroke="url(#elg)" stroke-width="2.2"/>
+  <rect x="16.4" y="16.4" width="15.2" height="15.2" rx="3.6" stroke="url(#elg)" stroke-width="1.3"/>
+  <path d="M25.4 18.6l-5.6 7.3h3.7l-2.4 5.6 6.6-8h-3.9l1.6-4.9z" fill="url(#elg)"/>
+  <g stroke="url(#elg)" stroke-width="1.8" stroke-linecap="round">
+    <path d="M19 13V8.5M24 13V6.5M29 13V8.5"/>
+    <path d="M19 35v4.5M24 35v6.5M29 35v4.5"/>
+    <path d="M13 19H8.5M13 24H6.5M13 29H8.5"/>
+    <path d="M35 19h4.5M35 24h6.5M35 29h4.5"/>
+  </g>
+  <g fill="url(#elg)">
+    <circle cx="19" cy="7" r="1.7"/><circle cx="24" cy="5" r="1.7"/><circle cx="29" cy="7" r="1.7"/>
+    <circle cx="19" cy="41" r="1.7"/><circle cx="24" cy="43" r="1.7"/><circle cx="29" cy="41" r="1.7"/>
+    <circle cx="7" cy="19" r="1.7"/><circle cx="5" cy="24" r="1.7"/><circle cx="7" cy="29" r="1.7"/>
+    <circle cx="41" cy="19" r="1.7"/><circle cx="43" cy="24" r="1.7"/><circle cx="41" cy="29" r="1.7"/>
+  </g>
+</svg>
+      <span class="logo-text">ЭЛКУС<small>электронная компания</small></span>
+    </a>
+    <nav class="main-nav" id="mainNav" aria-label="Основное меню">
+      <div class="nav-item has-mega ">
+        <button class="nav-link" aria-expanded="false">Продукция <svg class="chev" viewBox="0 0 12 8"><path d="M1 1l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+        <div class="mega">
+          <div class="mega-grid">
+            <div class="mega-col">
+              <a class="mega-title" href="boards.html">Платы</a>
+              <a href="boards/cat-mil-std-1553b.html">MIL-STD-1553B</a>
+<a href="boards/cat-repeaters-1553.html">Ретрансляторы MIL-STD-1553B</a>
+<a href="boards/cat-arinc-429.html">ARINC 429</a>
+<a href="boards/cat-can-bus.html">CAN-BUS</a>
+<a href="boards/cat-cpu-boards.html">Одноплатные компьютеры</a>
+<a href="boards/cat-ethernet.html">Оборудование для сетей Ethernet</a>
+<a href="boards/cat-rs232-rs485.html">RS232, RS485</a>
+<a href="boards/cat-io-boards.html">Платы ввода/вывода</a>
+<a href="boards/cat-power.html">Источники питания и вспомогательные платы</a>
+<a href="boards/cat-resolvers.html">Резольверы</a>
+            </div>
+            <div class="mega-col">
+              <a class="mega-title" href="pribors.html">Приборы и ПО</a>
+              <a href="pribors/test-mil.html">Тестеры MIL-STD-1553B</a>
+              <a href="pribors/test-arinc.html">Тестеры ARINC 429</a>
+              <a href="pribors/test-mkk.html">Тестер МКК</a>
+              <a href="soft.html">Драйверы и ПО</a>
+              <a class="mega-title mt" href="indicators.html">Индикаторы</a>
+              <a href="indicators/cat-kollimator.html">Индикаторы коллиматорные цифровые</a>
+<a href="indicators/cat-mft.html">Многофункциональные терминалы</a>
+            </div>
+            <div class="mega-col">
+              <a class="mega-title" href="komplect.html">Комплектующие</a>
+              <a href="komplect/cat-transceiver.html">Аналоговые приемопередатчики</a>
+<a href="komplect/cat-controllers.html">Коробки соединительные</a>
+<a href="komplect/cat-fider-cables.html">Фрагменты кабелей</a>
+<a href="komplect/cat-magistral-cables.html">Фрагменты кабелей линейные</a>
+<a href="komplect/cat-germo.html">Гермопереходники</a>
+<a href="komplect/cat-zaglush.html">Заглушки кабельные</a>
+<a href="komplect/cat-lab-cables.html">Лабораторные наборы кабелей (для подключения к осциллографу через соединитель GB-101D)</a>
+<a href="komplect/cat-distance.html">Устройства дистанционного переключения</a>
+            </div>
+            <div class="mega-col mega-aside">
+              <a class="mega-title" href="price.html">Прайс-лист</a>
+              <p>Актуальные цены на всю продукцию — по запросу.</p>
+              <a class="btn btn-sm" href="contact.html">Запросить цены</a>
+              <a class="mega-title mt" href="gosttest.html">Тестирование по ГОСТ Р 51765-2001 →</a>
+              <p>Испытания устройств сторонних организаций на соответствие ГОСТ Р 52070-2003 (MIL-STD-1553B).</p>
+            </div>
+          </div></div>
+      </div>
+      
+      <div class="nav-item has-drop is-active">
+        <button class="nav-link" aria-expanded="false">О компании <svg class="chev" viewBox="0 0 12 8"><path d="M1 1l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+        <div class="drop">
+          <a href="about.html">О компании</a>
+          <a href="museum.html">Музей ретро-электроники</a>
+          <a href="blago.html">Благотворительность</a>
+        </div>
+      </div>
+      <a class="nav-link " href="news.html">Новости</a>
+      <a class="nav-link " href="soft.html">Soft</a>
+      <div class="nav-item has-drop ">
+        <button class="nav-link" aria-expanded="false">Статьи <svg class="chev" viewBox="0 0 12 8"><path d="M1 1l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+        <div class="drop">
+          <a href="mil-std-1553b-cap.html">MIL-STD-1553B</a>
+          <a href="arinc-cap.html">ARINC 429</a>
+          <a href="can-cap.html">CAN-BUS</a>
+          <a href="other-cap.html">Разное</a>
+        </div>
+      </div>
+      <div class="nav-item has-drop ">
+        <button class="nav-link" aria-expanded="false">Вопросы <svg class="chev" viewBox="0 0 12 8"><path d="M1 1l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+        <div class="drop">
+          <a href="mil-std-1553b-faq.html">MIL-STD-1553B</a>
+          <a href="arinc-faq.html">ARINC 429</a>
+          <a href="can-faq.html">CAN-BUS</a>
+        </div>
+      </div>
+      <a class="nav-link " href="contact.html">Контакты</a>
+      <a class="nav-link nav-lang" href="en/index.html" title="English version">EN</a>
+    </nav>
+    <button class="icon-btn" id="searchBtn" aria-label="Поиск" title="Поиск (Ctrl+K)">
+      <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="9" cy="9" r="6" stroke="currentColor" stroke-width="2"/><path d="M13.5 13.5L18 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+    <button class="icon-btn" id="themeToggle" aria-label="Переключить тему" title="Переключить тему">
+      <svg class="ic-moon" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M17 11.5A7.5 7.5 0 018.5 3 7.5 7.5 0 1017 11.5z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+      <svg class="ic-sun" viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="4" stroke="currentColor" stroke-width="2"/><path d="M10 1.5v2M10 16.5v2M18.5 10h-2M3.5 10h-2M16 4l-1.4 1.4M5.4 14.6L4 16M16 16l-1.4-1.4M5.4 5.4L4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+    <a class="header-phone" href="tel:+78126101884">
+      <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 3h3l1.5 4L6.7 8.7a12 12 0 004.6 4.6L13 11.5l4 1.5v3a2 2 0 01-2 2A13 13 0 013 5a2 2 0 011-2z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+      +7 (812) 610-18-84
+    </a>
+    <button class="burger" id="burger" aria-label="Основное меню" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<nav class="crumbs container" aria-label="Хлебные крошки"><a href="index.html">Главная</a><svg class="crumb-sep" viewBox="0 0 8 12" aria-hidden="true"><path d="M1 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span>Музей ретро-электроники</span></nav>
+<main id="content">
+
+<section class="page-head">
+  <div class="container">
+    <h1>Музей ретро-электроники</h1>
+  </div>
+</section>
+<div class="container">
+  <article class="prose reveal gallery"><div class="cell">
+<div class="flat"><div class="flat"><div class="cell"><b></b></div><div class="cell"><div>
+В атриуме здания АО «Элкус» на Благодатной ул., д. 10 (на 4 этаже) открыл свои двери «Музей ретро электроники». Генеральный директор АО «Элкус» Сергей Тимофеевич Хвощ собирал коллекцию громкоговорителей, граммофонов, радиоприемников, проигрывателей, кассетных и катушечных магнитофонов, телевизоров много лет и, наконец, появилось достойное место для этой не маленькой коллекции. Помимо ретроэлектроники в нашем музее можно увидеть музыкальные инструменты и различные измерительные приборы прошлого столетия. В нашем музее можно увидеть по-настоящему уникальные экспонаты. К примеру, Вы можете увидеть метроном, который звучал по радио в Блокадном Ленинграде во время Великой Отечественной Войны. Многие экспонаты были подарены музею известными политическими деятелями, учеными, сотрудниками АО «Элкус».<br/><br/>Наш музей растет и расширяется, поэтому мы готовы принять в дар, обменять или выкупить заинтересовавший нас экземпляр для пополнения нашей коллекции. Некоторые экспонаты музея у нас в нескольких экземплярах, поэтому мы готовы обменять их, на недостающие экспонаты.
+<br/>
+<br/>Связаться с нами можно по телефону +7(812) 369-01-04, 610-18-84, а также по электронной почте: mail@elcus.ru
+<br/>
+<br/>
+<a data-lightbox="Museum_article" href="assets/img/museum_Museum(6)_640x480.jpg" target="_blank"><img loading="lazy" src="assets/img/museum_Museum(6)_640x480.jpg"/></a>
+<br/>
+<br/>
+<div class="table-wrap"><table class="spec-table">
+<tr>
+<td><a data-lightbox="Museum_article" href="assets/img/museum_Museum(1)_640x480.jpg" target="_blank"><img loading="lazy" src="assets/img/museum_Museum(1)_640x480.jpg"/></a></td>
+<td><a data-lightbox="Museum_article" href="assets/img/museum_Museum(2)_640x480.jpg" target="_blank"><img loading="lazy" src="assets/img/museum_Museum(2)_640x480.jpg"/></a></td>
+<td><a data-lightbox="Museum_article" href="assets/img/museum_Museum(3)_640x480.jpg" target="_blank"><img loading="lazy" src="assets/img/museum_Museum(3)_640x480.jpg"/></a></td>
+<td><a data-lightbox="Museum_article" href="assets/img/museum_Museum(4)_640x480.jpg" target="_blank"><img loading="lazy" src="assets/img/museum_Museum(4)_640x480.jpg"/></a></td>
+<td><a data-lightbox="Museum_article" href="assets/img/museum_Museum(5)_640x480.jpg" target="_blank"><img loading="lazy" src="assets/img/museum_Museum(5)_640x480.jpg"/></a></td>
+<td><a data-lightbox="Museum_article" href="assets/img/museum_Museum(6)_640x480.jpg" target="_blank"><img loading="lazy" src="assets/img/museum_Museum(6)_640x480.jpg"/></a></td>
+</tr>
+</table></div>
+<br/>
+</div></div><div class="cell"><b></b></div><div class="cell"><div>
+<br/>Для того чтобы сделать музей более доступным, мы подготовили фотогалерею наших экспонатов.
+<br/>
+<br/>
+<div class="table-wrap"><table class="spec-table">
+<tr>
+<td><a data-lightbox="Museum" href="assets/img/museum_01_Grammofon-Optik&amp;Mehanik_640x480.jpg" target="_blank"><img loading="lazy" src="assets/img/museum_01_Grammofon-Optik&amp;Mehanik_640x480.jpg"/></a></td>
+<td><a data-lightbox="Museum" href="assets/img/museum_Patefon_Molot_640x480.jpg" target="_blank"><img loading="lazy" src="assets/img/museum_Patefon_Molot_640x480.jpg"/></a></td>
+<td><a data-lightbox="Museum" href="assets/img/museum_02_Patefon-PT3_640x480.jpg" target="_blank"><img loading="lazy" src="assets/img/museum_02_Patefon-PT3_640x480.jpg"/></a></td>
+<td><a data-lightbox="Museum" href="assets/img/museum_03_Electrofon-RZ3_640x480.jpg" target="_blank"><img loading="lazy" src="assets/img/museum_03_Electrofon-RZ3_640x480.jpg"/></a></td>
+<td><a data-lightbox="Museum" href="assets/img/museum_04_Radiogrammofon-Yubileyny_640x480.jpg" target="_blank"><img loading="lazy" src="assets/img/museum_04_Radiogrammofon-Yubileyny_640x480.jpg"/></a></td>
+<td><a data-lightbox="Museum" href="assets/img/museum_05_Reproductor_640x480.jpg" target="_blank"><img loading="lazy" src="assets/img/museum_05_Reproductor_640x480.jpg"/></a></td>
+</tr>
+</table></div>
+<br/>
+</div></div><div class="cell"><b></b></div><div class="cell"><div>
+<div class="table-wrap"><table class="spec-table">
+<tr>
+<td><a data-lightbox="Museum" href="assets/img/museum_06_Gromkogovoritel-Rear_640x480.jpg" target="_blank"><img loading="lazy" src="assets/img/museum_06_Gromkogovoritel-Rear_640x480.jpg"/></a></td>
+<td><a data-lightbox="Museum" href="assets/img/museum_Gromkogovoritel-MRTP-type1.5gd2m_640x480.jpg" target="_blank"><img loading="lazy" src="assets/img/museum_Gromkogovoritel-MRTP-type1.5gd2m_640x480.jpg"/></a></td>
+<td><a data-lightbox="Museum" href="assets/img/museum_07_Gromkogovoritel-0.25GDIII_640x480.jpg" target="_blank"><img loading="lazy" src="assets/img/museum_07_Gromkogovoritel-0.25GDIII_640x480.jpg"/></a></td>
+<td><a data-lightbox="Museum" href="assets/img/museum_08_Gromkogovoritel-0,25-GDIII_2_640x480.jpg" target="_blank"><img loading="lazy" src="assets/img/museum_08_Gromkogovoritel-0,25-GDIII_2_640x480.jpg"/></a></td>
+<td><a data-lightbox="Museum" href="assets/img/museum_09_Gromkogovoritel-0,25-GDIII_3_640x480.jpg" target="_blank"><img loading="lazy" src="assets/img/museum_09_Gromkogovoritel-0,25-GDIII_3_640x480.jpg"/></a></td>
+<td><a data-lightbox="Museum" href="assets/img/museum_10_Gromkogovoritel-0.15GDIII-Vostok_640x480.jpg" target="_blank"><img loading="lazy" src="assets/img/museum_10_Gromkogovoritel-0.15GDIII-Vostok_640x480.jpg"/></a></td>
+</tr>
+</table></div>
+<br/>
+</div></div><div class="cell"><b></b></div><div class="cell"><div>
+<div class="table-wrap"><table class="spec-table">
+<tr>
+<td><a data-lightbox="Museum" href="assets/img/museum_11_Gromkogovoritel-Efir_640x480.jpg" target="_blank"><img loading="lazy" src="assets/img/museum_11_Gromkogovoritel-Efir_640x480.jpg"/></a></td>
+<td><a data-lightbox="Museum" href="assets/img/museum_12_Gromkogovoritel-Tembr313_640x480.jpg" target="_blank"><img loading="lazy" src="assets/img/museum_12_Gromkogovoritel-Tembr313_640x480.jpg"/></a></td>
+<td><a data-lightbox="Museum" href="assets/img/museum_13_Gromkogovoritel-Avrora_640x480.jpg" target="_blank"><img loading="lazy" src="assets/img/museum_13_Gromkogovoritel-Avrora_640x480.jpg"/></a></td>
+<td><a data-lightbox="Museum" href="assets/img/museum_14_Gromkogovoritel-Orfey301_640x480.jpg" target="_blank"><img loading="lazy" src="assets/img/museum_14_Gromkogovoritel-Orfey301_640x480.jpg"/></a></td>
+<td><a data-lightbox="Museum" href="assets/img/museum_15_Gromkogovoritel-Electronika201_640x480.jpg" target="_blank"><img loading="lazy" src="assets/img/museum_15_Gromkogovoritel-Electronika201_640x480.jpg"/></a></td>
+<td><a data-lightbox="Museum" href="assets/img/museum_15_2Radio-Zvezda54_640x480.jpg" target="_blank"><img loading="lazy" src="assets/img/museum_15_2Radio-Zvezda54_640x480.jpg"/></a></td>
+</tr>
+</table></div>
+<br/>
+</div></div><div class="cell"><b></b></div><div class="cell"><div>
+<div class="table-wrap"><table class="spec-table">
+<tr>
+<td><a data-lightbox="Museum" href="assets/img/museum_Radiola-Vostok57_640x480.jpg" target="_blank"><img loading="lazy" src="assets/img/museum_Radiola-Vostok57_640x480.jpg"/></a></td>
+<td><a data-lightbox="Museum" href="assets/img/museum_16_Radio VEF Baltica_640x480.jpg" target="_blank"><img loading="lazy" src="assets/img/museum_16_Radio VEF Baltica_640x480.jpg"/></a></td>
+<td><a data-lightbox="Museum" href="assets/img/museum_17_Radiola Latvija_640x480.jpg" target="_blank"><img loading="lazy" src="assets/img/museum_17_Radiola Latvija_640x480.jpg"/></a></td>
+<td><a data-lightbox="Museum" href="assets/img/museum_18_Radiola VEF Drujba Lux_640x480.jpg" target="_blank"><img loading="lazy" src="assets/img/museum_18_Radiola VEF Drujba Lux_640x480.jpg"/></a></td>
+<td><a data-lightbox="Museum" href="assets/img/museum_19_Radio VEF Lux_640x480.jpg" target="_blank"><img loading="lazy" src="assets/img/museum_19_Radio VEF Lux_640x480.jpg"/></a></td>
+<td><a data-lightbox="Museum" href="assets/img/museum_20_Radiola VEF Rapsodija_640x480.jpg" target="_blank"><img loading="lazy" src="assets/img/museum_20_Radiola VEF Rapsodija_640x480.jpg"/></a></td>
+</tr>
+</table></div>
+<br/>
+</div></div><div class="cell"><b></b></div><div class="cell"><div>
+<div class="table-wrap"><table class="spec-table">
+<tr>
+<td><a data-lightbox="Museum" href="assets/img/museum_21_Radiola VEF Radio(1965)_640x480.jpg" target="_blank"><img loading="lazy" src="assets/img/museum_21_Radiola VEF Radio(1965)_640x480.jpg"/></a></td>
+<td><a data-lightbox="Museum" href="assets/img/museum_22_Radiola VEF Radio(67)_640x480.jpg" target="_blank"><img loading="lazy" src="assets/img/museum_22_Radiola VEF Radio(67)_640x480.jpg"/></a></td>
+<td><a data-lightbox="Museum" href="assets/img/museum_23_Radio-Spidola_640x480.jpg" target="_blank"><img loading="lazy" src="assets/img/museum_23_Radio-Spidola_640x480.jpg"/></a></td>
+<td><a data-lightbox="Museum" href="assets/img/museum_24_Radio-VEF-Spidola_640x480.jpg" target="_blank"><img loading="lazy" src="assets/img/museum_24_Radio-VEF-Spidola_640x480.jpg"/></a></td>
+<td><a data-lightbox="Museum" href="assets/img/museum_25_Radio-VEF-Spidola10_640x480.jpg" target="_blank"><img loading="lazy" src="assets/img/museum_25_Radio-VEF-Spidola10_640x480.jpg"/></a></td>
+<td><a data-lightbox="Museum" href="assets/img/museum_26_2Radio-VEF-Spidola231_640x480.jpg" target="_blank"><img loading="lazy" src="assets/img/museum_26_2Radio-VEF-Spidola231_640x480.jpg"/></a></td>
+</tr>
+</table></div>
+<br/>
+</div></div><div class="cell"><b></b></div><div class="cell"><div>
+<div class="table-wrap"><table class="spec-table">
+<tr>
+<td><a data-lightbox="Museum" href="assets/img/museum_26_Radio-VEF-Spidola231_640x480.jpg" target="_blank"><img loading="lazy" src="assets/img/museum_26_Radio-VEF-Spidola231_640x480.jpg"/></a></td>
+<td><a data-lightbox="Museum" href="assets/img/museum_27_Radio-VEF-Spidola232_640x480.jpg" target="_blank"><img loading="lazy" src="assets/img/museum_27_Radio-VEF-Spidola232_640x480.jpg"/></a></td>
+<td><a data-lightbox="Museum" href="assets/img/museum_28_Radio-VEF202_640x480.jpg" target="_blank"><img loading="lazy" src="assets/img/museum_28_Radio-VEF202_640x480.jpg"/></a></td>
+<td><a data-lightbox="Museum" href="assets/img/museum_29_Radio-VEF206_640x480.jpg" target="_blank"><img loading="lazy" src="assets/img/museum_29_Radio-VEF206_640x480.jpg"/></a></td>
+<td><a data-lightbox="Museum" href="assets/img/museum_30_Radio-VEF206_2_640x480.jpg" target="_blank"><img loading="lazy" src="assets/img/museum_30_Radio-VEF206_2_640x480.jpg"/></a></td>
+<td><a data-lightbox="Museum" href="assets/img/museum_31_Radio-VEF206_3_640x480.jpg" target="_blank"><img loading="lazy" src="assets/img/museum_31_Radio-VEF206_3_640x480.jpg"/></a></td>
+</tr>
+</table></div>
+<br/>
+</div></div><div class="cell"><b></b></div><div class="cell"><div>
+<div class="table-wrap"><table class="spec-table">
+<tr>
+<td><a data-lightbox="Museum" href="assets/img/museum_32_Radio-VEF216_640x480.jpg" target="_blank"><img loading="lazy" src="assets/img/museum_32_Radio-VEF216_640x480.jpg"/></a></td>
+<td><a data-lightbox="Museum" href="assets/img/museum_33_Radio-VEF317_640x480.jpg" target="_blank"><img loading="lazy" src="assets/img/museum_33_Radio-VEF317_640x480.jpg"/></a></td>
+<td><a data-lightbox="Museum" href="assets/img/museum_34_Radio-VEF317_2_640x480.jpg" target="_blank"><img loading="lazy" src="assets/img/museum_34_Radio-VEF317_2_640x480.jpg"/></a></td>
+<td><a data-lightbox="Museum" href="assets/img/museum_35_Magnitola-VEF-Sigma-VEF260_640x480.jpg" target="_blank"><img loading="lazy" src="assets/img/museum_35_Magnitola-VEF-Sigma-VEF260_640x480.jpg"/></a></td>
+<td><a data-lightbox="Museum" href="assets/img/museum_36_Radiola Sakta_640x480.jpg" target="_blank"><img loading="lazy" src="assets/img/museum_36_Radiola Sakta_640x480.jpg"/></a></td>
+<td><a data-lightbox="Museum" href="assets/img/museum_Radiola-Festivals_640x480.jpg" target="_blank"><img loading="lazy" src="assets/img/museum_Radiola-Festivals_640x480.jpg"/></a></td>
+</tr>
+</table></div>
+<br/>
+</div></div><div class="cell"><b></b></div><div class="cell"><div>
+<div class="table-wrap"><table class="spec-table">
+<tr>
+<td><a data-lightbox="Museum" href="assets/img/museum_Radiola-Simfonija2_640x480.jpg" target="_blank"><img loading="lazy" src="assets/img/museum_Radiola-Simfonija2_640x480.jpg"/></a></td>
+<td><a data-lightbox="Museum" href="assets/img/museum_37_Radio Riga 6_640x480.jpg" target="_blank"><img loading="lazy" src="assets/img/museum_37_Radio Riga 6_640x480.jpg"/></a></td>
+<td><a data-lightbox="Museum" href="assets/img/museum_38_Radio Riga102_640x480.jpg" target="_blank"><img loading="lazy" src="assets/img/museum_38_Radio Riga102_640x480.jpg"/></a></td>
+<td><a data-lightbox="Museum" href="assets/img/museum_39_Radio-Radiotehnika-Riga104_640x480.jpg" target="_blank"><img loading="lazy" src="assets/img/museum_39_Radio-Radiotehnika-Riga104_640x480.jpg"/></a></td>
+<td><a data-lightbox="Museum" href="assets/img/museum_40_Radiola-Rigonda_640x480.jpg" target="_blank"><img loading="lazy" src="assets/img/museum_40_Radiola-Rigonda_640x480.jpg"/></a></td>
+<td><a data-lightbox="Museum" href="assets/img/museum_41_Radiola Rigonda102_640x480.jpg" target="_blank"><img loading="lazy" src="assets/img/museum_41_Radiola Rigonda102_640x480.jpg"/></a></td>
+</tr>
+</table></div>
+<br/>
+</div></div><div class="cell"><b></b></div><div class="cell"><div>
+<div class="table-wrap"><table class="spec-table">
+<tr>
+<td><a data-lightbox="Museum" href="assets/img/museum_42_Radio-Selga_640x480.jpg" target="_blank"><img loading="lazy" src="assets/img/museum_42_Radio-Selga_640x480.jpg"/></a></td>
+<td><a data-lightbox="Museum" href="assets/img/museum_43_Radiola melodija stereo_640x480.jpg" target="_blank"><img loading="lazy" src="assets/img/museum_43_Radiola melodija stereo_640x480.jpg"/></a></td>
+<td><a data-lightbox="Museum" href="assets/img/museum_Magnitoradiola-MR-5201Stereo_640x480.jpg" target="_blank"><img loading="lazy" src="assets/img/museum_Magnitoradiola-MR-5201Stereo_640x480.jpg"/></a></td>
+<td><a data-lightbox="Museum" href="assets/img/museum_44_Usilitel Radiotehnika 020_640x480.jpg" target="_blank"><img loading="lazy" src="assets/img/museum_44_Usilitel Radiotehnika 020_640x480.jpg"/></a></td>
+<td><a data-lightbox="Museum" href="assets/img/museum_45_Radiola Estonia_640x480.jpg" target="_blank"><img loading="lazy" src="assets/img/museum_45_Radiola Estonia_640x480.jpg"/></a></td>
+<td><a data-lightbox="Museum" href="assets/img/museum_46_Radiola Estonia2_640x480.jpg" target="_blank"><img loading="lazy" src="assets/img/museum_46_Radiola Estonia2_640x480.jpg"/></a></td>
+</tr>
+</table></div>
+<br/>
+</div></div><div class="cell"><b></b></div><div class="cell"><div>
+<div class="table-wrap"><table class="spec-table">
+<tr>
+<td><a data-lightbox="Museum" href="assets/img/museum_47_Radiola Vaiva_640x480.jpg" target="_blank"><img loading="lazy" src="assets/img/museum_47_Radiola Vaiva_640x480.jpg"/></a></td>
+<td><a data-lightbox="Museum" href="assets/img/museum_Magnitola-Vaiva_640x480.jpg" target="_blank"><img loading="lazy" src="assets/img/museum_Magnitola-Vaiva_640x480.jpg"/></a></td>
+<td><a data-lightbox="Museum" href="assets/img/museum_Radio-Audiphon_640x480.jpg" target="_blank"><img loading="lazy" src="assets/img/museum_Radio-Audiphon_640x480.jpg"/></a></td>
+<td><a data-lightbox="Museum" href="assets/img/museum_Radio-TandbergRadio-Solvsuper10_640x480.jpg" target="_blank"><img loading="lazy" src="assets/img/museum_Radio-TandbergRadio-Solvsuper10_640x480.jpg"/></a></td>
+<td><a data-lightbox="Museum" href="assets/img/museum_Radio-Universal_640x480.jpg" target="_blank"><img loading="lazy" src="assets/img/museum_Radio-Universal_640x480.jpg"/></a></td>
+<td><a data-lightbox="Museum" href="assets/img/museum_48_Radio Record_640x480.jpg" target="_blank"><img loading="lazy" src="assets/img/museum_48_Radio Record_640x480.jpg"/></a></td>
+</tr>
+</table></div>
+<br/>
+</div></div><div class="cell"><b></b></div><div class="cell"><div>
+<div class="table-wrap"><table class="spec-table">
+<tr>
+<td><a data-lightbox="Museum" href="assets/img/museum_49_Radio-Record-60_640x480.jpg" target="_blank"><img loading="lazy" src="assets/img/museum_49_Radio-Record-60_640x480.jpg"/></a></td>
+<td><a data-lightbox="Museum" href="assets/img/museum_50_Radiola Record 311_640x480.jpg" target="_blank"><img loading="lazy" src="assets/img/museum_50_Radiola Record 311_640x480.jpg"/></a></td>
+<td><a data-lightbox="Museum" href="assets/img/museum_51_Radio VEGA312(stereo)_640x480.jpg" target="_blank"><img loading="lazy" src="assets/img/museum_51_Radio VEGA312(stereo)_640x480.jpg"/></a></td>
+<td><a data-lightbox="Museum" href="assets/img/museum_52_Electofon VEGA106_640x480.jpg" target="_blank"><img loading="lazy" src="assets/img/museum_52_Electofon VEGA106_640x480.jpg"/></a></td>
+<td><a data-lightbox="Museum" href="assets/img/museum_Electrofon-Arktur006_640x480.jpg" target="_blank"><img loading="lazy" src="assets/img/museum_Electrofon-Arktur006_640x480.jpg"/></a></td>
+<td><a data-lightbox="Museum" href="assets/img/museum_Electrofon-Kontzertny304_640x480.jpg" target="_blank"><img loading="lazy" src="assets/img/museum_Electrofon-Kontzertny304_640x480.jpg"/></a></td>
+</tr>
+</table></div>
+<br/>
+</div></div><div class="cell"><b></b></div><div class="cell"><div>
+<div class="table-wrap"><table class="spec-table">
+<tr>
+<td><a data-lightbox="Museum" href="assets/img/museum_Electrofon-Kazan2_640x480.jpg" target="_blank"><img loading="lazy" src="assets/img/museum_Electrofon-Kazan2_640x480.jpg"/></a></td>
+<td><a data-lightbox="Museum" href="assets/img/museum_53_Radiola Belarus 59_640x480.jpg" target="_blank"><img loading="lazy" src="assets/img/museum_53_Radiola Belarus 59_640x480.jpg"/></a></td>
+<td><a data-lightbox="Museum" href="assets/img/museum_54_Radiola Belarus_640x480.jpg" target="_blank"><img loading="lazy" src="assets/img/museum_54_Radiola Belarus_640x480.jpg"/></a></td>
+<td><a data-lightbox="Museum" href="assets/img/museum_55_Radio-Gorizont-Ocean209_640x480.jpg" target="_blank"><img loading="lazy" src="assets/img/museum_55_Radio-Gorizont-Ocean209_640x480.jpg"/></a></td>
+<td><a data-lightbox="Museum" href="assets/img/museum_56_Radio-Gorizont-Ocean214_640x480.jpg" target="_blank"><img loading="lazy" src="assets/img/museum_56_Radio-Gorizont-Ocean214_640x480.jpg"/></a></td>
+<td><a data-lightbox="Museum" href="assets/img/museum_Radio-Ural_640x480.jpg" target="_blank"><img loading="lazy" src="assets/img/museum_Radio-Ural_640x480.jpg"/></a></td>
+</tr>
+</table></div>
+<br/>
+</div></div><div class="cell"><b></b></div><div class="cell"><div>
+<div class="table-wrap"><table class="spec-table">
+<tr>
+<td><a data-lightbox="Museum" href="assets/img/museum_Radiola-Ural112_640x480.jpg" target="_blank"><img loading="lazy" src="assets/img/museum_Radiola-Ural112_640x480.jpg"/></a></td>
+<td><a data-lightbox="Museum" href="assets/img/museum_Radiola-Melodia_640x480.jpg" target="_blank"><img loading="lazy" src="assets/img/museum_Radiola-Melodia_640x480.jpg"/></a></td>
+<td><a data-lightbox="Museum" href="assets/img/museum_57_Radio Volga_640x480.jpg" target="_blank"><img loading="lazy" src="assets/img/museum_57_Radio Volga_640x480.jpg"/></a></td>
+<td><a data-lightbox="Museum" href="assets/img/museum_Radiola-Elegia102stereo_640x480.jpg" target="_blank"><img loading="lazy" src="assets/img/museum_Radiola-Elegia102stereo_640x480.jpg"/></a></td>
+<td><a data-lightbox="Museum" href="assets/img/museum_58_Radiola Kantata-M_640x480.jpg" target="_blank"><img loading="lazy" src="assets/img/museum_58_Radiola Kantata-M_640x480.jpg"/></a></td>
+<td><a data-lightbox="Museum" href="assets/img/museum_59_Radiola Kantata 204_640x480.jpg" target="_blank"><img loading="lazy" src="assets/img/museum_59_Radiola Kantata 204_640x480.jpg"/></a></td>
+</tr>
+</table></div>
+<br/>
+</div></div><div class="cell"><b></b></div><div class="cell"><div>
+<div class="table-wrap"><table class="spec-table">
+<tr>
+<td><a data-lightbox="Museum" href="assets/img/museum_Kolonka-Radiotehnika6AC-221_640x480.jpg" target="_blank"><img loading="lazy" src="assets/img/museum_Kolonka-Radiotehnika6AC-221_640x480.jpg"/></a></td>
+<td><a data-lightbox="Museum" href="assets/img/museum_Kolonka-RadiotehnikaS30_640x480.jpg" target="_blank"><img loading="lazy" src="assets/img/museum_Kolonka-RadiotehnikaS30_640x480.jpg"/></a></td>
+<td><a data-lightbox="Museum" href="assets/img/museum_Kolonka-RadiotehnikaS30B_640x480.jpg" target="_blank"><img loading="lazy" src="assets/img/museum_Kolonka-RadiotehnikaS30B_640x480.jpg"/></a></td>
+<td><a data-lightbox="Museum" href="assets/img/museum_Kolonka-20ASR1_640x480.jpg" target="_blank"><img loading="lazy" src="assets/img/museum_Kolonka-20ASR1_640x480.jpg"/></a></td>
+<td><a data-lightbox="Museum" href="assets/img/museum_Kolonka-10MAS-1M_640x480.jpg" target="_blank"><img loading="lazy" src="assets/img/museum_Kolonka-10MAS-1M_640x480.jpg"/></a></td>
+<td><a data-lightbox="Museum" href="assets/img/museum_Kolonka-4AS-3_640x480.jpg" target="_blank"><img loading="lazy" src="assets/img/museum_Kolonka-4AS-3_640x480.jpg"/></a></td>
+</tr>
+</table></div>
+<br/>
+</div></div><div class="cell"><b></b></div><div class="cell"><div>
+<div class="table-wrap"><table class="spec-table">
+<tr>
+<td><a data-lightbox="Museum" href="assets/img/museum_Kolonka-6ASSH-1-Vega_640x480.jpg" target="_blank"><img loading="lazy" src="assets/img/museum_Kolonka-6ASSH-1-Vega_640x480.jpg"/></a></td>
+<td><a data-lightbox="Museum" href="assets/img/museum_60_Radio Kantata 205_640x480.jpg" target="_blank"><img loading="lazy" src="assets/img/museum_60_Radio Kantata 205_640x480.jpg"/></a></td>
+<td><a data-lightbox="Museum" href="assets/img/museum_61_Magnitoradiola Oda201c_640x480.jpg" target="_blank"><img loading="lazy" src="assets/img/museum_61_Magnitoradiola Oda201c_640x480.jpg"/></a></td>
+<td><a data-lightbox="Museum" href="assets/img/museum_62_Radio Neva_640x480.jpg" target="_blank"><img loading="lazy" src="assets/img/museum_62_Radio Neva_640x480.jpg"/></a></td>
+<td><a data-lightbox="Museum" href="assets/img/museum_63_Radio Leningrad002_640x480.jpg" target="_blank"><img loading="lazy" src="assets/img/museum_63_Radio Leningrad002_640x480.jpg"/></a></td>
+<td><a data-lightbox="Museum" href="assets/img/museum_64_Radio Leningrad010_640x480.jpg" target="_blank"><img loading="lazy" src="assets/img/museum_64_Radio Leningrad010_640x480.jpg"/></a></td>
+</tr>
+</table></div>
+<br/>
+</div></div><div class="cell"><b></b></div><div class="cell"><div>
+<div class="table-wrap"><table class="spec-table">
+<tr>
+<td><a data-lightbox="Museum" href="assets/img/museum_Magnitofon-Orbita107C_640x480.jpg" target="_blank"><img loading="lazy" src="assets/img/museum_Magnitofon-Orbita107C_640x480.jpg"/></a></td>
+<td><a data-lightbox="Museum" href="assets/img/museum_Magnitofon-Orbita205Astereo_640x480.jpg" target="_blank"><img loading="lazy" src="assets/img/museum_Magnitofon-Orbita205Astereo_640x480.jpg"/></a></td>
+<td><a data-lightbox="Museum" href="assets/img/museum_66_Magnitofon-Astra-205_640x480.jpg" target="_blank"><img loading="lazy" src="assets/img/museum_66_Magnitofon-Astra-205_640x480.jpg"/></a></td>
+<td><a data-lightbox="Museum" href="assets/img/museum_Magnitofon-pristavka-Nota203_640x480.jpg" target="_blank"><img loading="lazy" src="assets/img/museum_Magnitofon-pristavka-Nota203_640x480.jpg"/></a></td>
+<td><a data-lightbox="Museum" href="assets/img/museum_67_Pristavka NOTA MP220C_640x480.jpg" target="_blank"><img loading="lazy" src="assets/img/museum_67_Pristavka NOTA MP220C_640x480.jpg"/></a></td>
+<td><a data-lightbox="Museum" href="assets/img/museum_Magnitofonnaya-pristavka-NotaM220C2_640x480.jpg" target="_blank"><img loading="lazy" src="assets/img/museum_Magnitofonnaya-pristavka-NotaM220C2_640x480.jpg"/></a></td>
+</tr>
+</table></div>
+<br/>
+</div></div><div class="cell"><b></b></div><div class="cell"><div>
+<div class="table-wrap"><table class="spec-table">
+<tr>
+<td><a data-lightbox="Museum" href="assets/img/museum_68_Magnitofon-Delfin_640x480.jpg" target="_blank"><img loading="lazy" src="assets/img/museum_68_Magnitofon-Delfin_640x480.jpg"/></a></td>
+<td><a data-lightbox="Museum" href="assets/img/museum_Magnitofon-Aidas_640x480.jpg" target="_blank"><img loading="lazy" src="assets/img/museum_Magnitofon-Aidas_640x480.jpg"/></a></td>
+<td><a data-lightbox="Museum" href="assets/img/museum_69_Magnitofon-Gintaras_640x480.jpg" target="_blank"><img loading="lazy" src="assets/img/museum_69_Magnitofon-Gintaras_640x480.jpg"/></a></td>
+<td><a data-lightbox="Museum" href="assets/img/museum_Magnitofo-Dnepr_640x480.jpg" target="_blank"><img loading="lazy" src="assets/img/museum_Magnitofo-Dnepr_640x480.jpg"/></a></td>
+<td><a data-lightbox="Museum" href="assets/img/museum_Magnitofon-Daina_640x480.jpg" target="_blank"><img loading="lazy" src="assets/img/museum_Magnitofon-Daina_640x480.jpg"/></a></td>
+<td><a data-lightbox="Museum" href="assets/img/museum_Magnitofon-Kometa_640x480.jpg" target="_blank"><img loading="lazy" src="assets/img/museum_Magnitofon-Kometa_640x480.jpg"/></a></td>
+</tr>
+</table></div>
+<br/>
+</div></div><div class="cell"><b></b></div><div class="cell"><div>
+<div class="table-wrap"><table class="spec-table">
+<tr>
+<td><a data-lightbox="Museum" href="assets/img/museum_65_Magnitola Argo_640x480.jpg" target="_blank"><img loading="lazy" src="assets/img/museum_65_Magnitola Argo_640x480.jpg"/></a></td>
+<td><a data-lightbox="Museum" href="assets/img/museum_Magnitofon-Electronika302_640x480.jpg" target="_blank"><img loading="lazy" src="assets/img/museum_Magnitofon-Electronika302_640x480.jpg"/></a></td>
+<td><a data-lightbox="Museum" href="assets/img/museum_Radio-Electronika204_640x480.jpg" target="_blank"><img loading="lazy" src="assets/img/museum_Radio-Electronika204_640x480.jpg"/></a></td>
+<td><a data-lightbox="Museum" href="assets/img/museum_Radio-Salut001_640x480.jpg" target="_blank"><img loading="lazy" src="assets/img/museum_Radio-Salut001_640x480.jpg"/></a></td>
+<td><a data-lightbox="Museum" href="assets/img/museum_Radio-Upiter_640x480.jpg" target="_blank"><img loading="lazy" src="assets/img/museum_Radio-Upiter_640x480.jpg"/></a></td>
+<td><a data-lightbox="Museum" href="assets/img/museum_Radio-Meridian210_640x480.jpg" target="_blank"><img loading="lazy" src="assets/img/museum_Radio-Meridian210_640x480.jpg"/></a></td>
+</tr>
+</table></div>
+<br/>
+</div></div><div class="cell"><b></b></div><div class="cell"><div>
+<div class="table-wrap"><table class="spec-table">
+<tr>
+<td><a data-lightbox="Museum" href="assets/img/museum_70_Radio-Sokol304_640x480.jpg" target="_blank"><img loading="lazy" src="assets/img/museum_70_Radio-Sokol304_640x480.jpg"/></a></td>
+<td><a data-lightbox="Museum" href="assets/img/museum_71_Radio-Maestro-Signal-RP206_640x480.jpg" target="_blank"><img loading="lazy" src="assets/img/museum_71_Radio-Maestro-Signal-RP206_640x480.jpg"/></a></td>
+<td><a data-lightbox="Museum" href="assets/img/museum_72_Radio-Merkury210_640x480.jpg" target="_blank"><img loading="lazy" src="assets/img/museum_72_Radio-Merkury210_640x480.jpg"/></a></td>
+<td><a data-lightbox="Museum" href="assets/img/museum_73_Radio-Neyva-RP205_640x480.jpg" target="_blank"><img loading="lazy" src="assets/img/museum_73_Radio-Neyva-RP205_640x480.jpg"/></a></td>
+<td><a data-lightbox="Museum" href="assets/img/museum_Radio-Nevsky402_640x480.jpg" target="_blank"><img loading="lazy" src="assets/img/museum_Radio-Nevsky402_640x480.jpg"/></a></td>
+<td><a data-lightbox="Museum" href="assets/img/museum_74_Radio-TCL-T280_640x480.jpg" target="_blank"><img loading="lazy" src="assets/img/museum_74_Radio-TCL-T280_640x480.jpg"/></a></td>
+</tr>
+</table></div>
+<br/>
+</div></div><div class="cell"><b></b></div><div class="cell"><div>
+<div class="table-wrap"><table class="spec-table">
+<tr>
+<td><a data-lightbox="Museum" href="assets/img/museum_75_FM Tuner RONDO102_640x480.jpg" target="_blank"><img loading="lazy" src="assets/img/museum_75_FM Tuner RONDO102_640x480.jpg"/></a></td>
+<td><a data-lightbox="Museum" href="assets/img/museum_76_Magnitofon-Panasonic-Slim-Line_640x480.jpg" target="_blank"><img loading="lazy" src="assets/img/museum_76_Magnitofon-Panasonic-Slim-Line_640x480.jpg"/></a></td>
+<td><a data-lightbox="Museum" href="assets/img/museum_Videomagnitofon-Ficher_640x480.jpg" target="_blank"><img loading="lazy" src="assets/img/museum_Videomagnitofon-Ficher_640x480.jpg"/></a></td>
+<td><a data-lightbox="Museum" href="assets/img/museum_DVD-Sanyo_640x480.jpg" target="_blank"><img loading="lazy" src="assets/img/museum_DVD-Sanyo_640x480.jpg"/></a></td>
+<td><a data-lightbox="Museum" href="assets/img/museum_Stabiliztor-Olen2_640x480.jpg" target="_blank"><img loading="lazy" src="assets/img/museum_Stabiliztor-Olen2_640x480.jpg"/></a></td>
+</tr>
+</table></div>
+<br/>
+</div></div><div class="cell"><b></b></div><div class="cell"><div>
+<div class="table-wrap"><table class="spec-table">
+<tr>
+<td><a data-lightbox="Museum" href="assets/img/museum_93_Radiostantzia-R105m_640x480.jpg" target="_blank"><img loading="lazy" src="assets/img/museum_93_Radiostantzia-R105m_640x480.jpg"/></a></td>
+<td><a data-lightbox="Museum" href="assets/img/museum_RadiostanciaR25_640x480.jpg" target="_blank"><img loading="lazy" src="assets/img/museum_RadiostanciaR25_640x480.jpg"/></a></td>
+<td><a data-lightbox="Museum" href="assets/img/museum_Radiostancia_Ishim_640x480.jpg" target="_blank"><img loading="lazy" src="assets/img/museum_Radiostancia_Ishim_640x480.jpg"/></a></td>
+<td><a data-lightbox="Museum" href="assets/img/museum_Radio-R250M_640x480.jpg" target="_blank"><img loading="lazy" src="assets/img/museum_Radio-R250M_640x480.jpg"/></a></td>
+<td><a data-lightbox="Museum" href="assets/img/museum_94_Ratzia-R311_640x480.jpg" target="_blank"><img loading="lazy" src="assets/img/museum_94_Ratzia-R311_640x480.jpg"/></a></td>
+<td><a data-lightbox="Museum" href="assets/img/museum_98_Shunt-k-priboru-na7_640x480.jpg" target="_blank"><img loading="lazy" src="assets/img/museum_98_Shunt-k-priboru-na7_640x480.jpg"/></a></td>
+</tr>
+</table></div>
+<br/>
+</div></div><div class="cell"><b></b></div><div class="cell"><div>
+<div class="table-wrap"><table class="spec-table">
+<tr>
+<td><a data-lightbox="Museum" href="assets/img/museum_97_Shunt-k-mikroamperu-M95_640x480.jpg" target="_blank"><img loading="lazy" src="assets/img/museum_97_Shunt-k-mikroamperu-M95_640x480.jpg"/></a></td>
+<td><a data-lightbox="Museum" href="assets/img/museum_Izmeritel-vneshnih-diametrov_640x480.jpg" target="_blank"><img loading="lazy" src="assets/img/museum_Izmeritel-vneshnih-diametrov_640x480.jpg"/></a></td>
+<td><a data-lightbox="Museum" href="assets/img/museum_Izmeritel-vnutrennih-razmerov_640x480.jpg" target="_blank"><img loading="lazy" src="assets/img/museum_Izmeritel-vnutrennih-razmerov_640x480.jpg"/></a></td>
+<td><a data-lightbox="Museum" href="assets/img/museum_testerTt1_640x480.jpg" target="_blank"><img loading="lazy" src="assets/img/museum_testerTt1_640x480.jpg"/></a></td>
+<td><a data-lightbox="Museum" href="assets/img/museum_Tester-TPS-3_640x480.jpg" target="_blank"><img loading="lazy" src="assets/img/museum_Tester-TPS-3_640x480.jpg"/></a></td>
+<td><a data-lightbox="Museum" href="assets/img/museum_101_Stend-dlia-proverki_640x480.jpg" target="_blank"><img loading="lazy" src="assets/img/museum_101_Stend-dlia-proverki_640x480.jpg"/></a></td>
+</tr>
+</table></div>
+<br/>
+</div></div><div class="cell"><b></b></div><div class="cell"><div>
+<div class="table-wrap"><table class="spec-table">
+<tr>
+<td><a data-lightbox="Museum" href="assets/img/museum_Ampermetr_640x480.jpg" target="_blank"><img loading="lazy" src="assets/img/museum_Ampermetr_640x480.jpg"/></a></td>
+<td><a data-lightbox="Museum" href="assets/img/museum_Voltmetr_640x480.jpg" target="_blank"><img loading="lazy" src="assets/img/museum_Voltmetr_640x480.jpg"/></a></td>
+<td><a data-lightbox="Museum" href="assets/img/museum_Megommetr_640x480.jpg" target="_blank"><img loading="lazy" src="assets/img/museum_Megommetr_640x480.jpg"/></a></td>
+<td><a data-lightbox="Museum" href="assets/img/museum_95_Ommetr_AVO-5M1_640x480.jpg" target="_blank"><img loading="lazy" src="assets/img/museum_95_Ommetr_AVO-5M1_640x480.jpg"/></a></td>
+<td><a data-lightbox="Museum" href="assets/img/museum_96_Voltmetr-Tulenergo_640x480.jpg" target="_blank"><img loading="lazy" src="assets/img/museum_96_Voltmetr-Tulenergo_640x480.jpg"/></a></td>
+<td><a data-lightbox="Museum" href="assets/img/museum_100_Ostzillograf_640x480.jpg" target="_blank"><img loading="lazy" src="assets/img/museum_100_Ostzillograf_640x480.jpg"/></a></td>
+</tr>
+</table></div>
+<br/>
+</div></div><div class="cell"><b></b></div><div class="cell"><div>
+<div class="table-wrap"><table class="spec-table">
+<tr>
+<td><a data-lightbox="Museum" href="assets/img/museum_Lineyka_640x480.jpg" target="_blank"><img loading="lazy" src="assets/img/museum_Lineyka_640x480.jpg"/></a></td>
+<td><a data-lightbox="Museum" href="assets/img/museum_Kalkulator-ElectronicaBZ35_640x480.jpg" target="_blank"><img loading="lazy" src="assets/img/museum_Kalkulator-ElectronicaBZ35_640x480.jpg"/></a></td>
+<td><a data-lightbox="Museum" href="assets/img/museum_88_Kalkulator-Electronika-MK33_640x480.jpg" target="_blank"><img loading="lazy" src="assets/img/museum_88_Kalkulator-Electronika-MK33_640x480.jpg"/></a></td>
+<td><a data-lightbox="Museum" href="assets/img/museum_89_Bank-dannyh-Casio490_640x480.jpg" target="_blank"><img loading="lazy" src="assets/img/museum_89_Bank-dannyh-Casio490_640x480.jpg"/></a></td>
+<td><a data-lightbox="Museum" href="assets/img/museum_90_KPK-Dell-Axim-X51V_640x480.jpg" target="_blank"><img loading="lazy" src="assets/img/museum_90_KPK-Dell-Axim-X51V_640x480.jpg"/></a></td>
+<td><a data-lightbox="Museum" href="assets/img/museum_91_Notebook-AHK-5_640x480.jpg" target="_blank"><img loading="lazy" src="assets/img/museum_91_Notebook-AHK-5_640x480.jpg"/></a></td>
+</tr>
+</table></div>
+<br/>
+</div></div><div class="cell"><b></b></div><div class="cell"><div>
+<div class="table-wrap"><table class="spec-table">
+<tr>
+<td><a data-lightbox="Museum" href="assets/img/museum_85_Televizor-Sever_640x480.jpg" target="_blank"><img loading="lazy" src="assets/img/museum_85_Televizor-Sever_640x480.jpg"/></a></td>
+<td><a data-lightbox="Museum" href="assets/img/museum_86_Televizor-RecordV312_640x480.jpg" target="_blank"><img loading="lazy" src="assets/img/museum_86_Televizor-RecordV312_640x480.jpg"/></a></td>
+<td><a data-lightbox="Museum" href="assets/img/museum_Televizor-VEPS-Record_640x480.jpg" target="_blank"><img loading="lazy" src="assets/img/museum_Televizor-VEPS-Record_640x480.jpg"/></a></td>
+<td><a data-lightbox="Museum" href="assets/img/museum_Televizor-Horizont_640x480.jpg" target="_blank"><img loading="lazy" src="assets/img/museum_Televizor-Horizont_640x480.jpg"/></a></td>
+<td><a data-lightbox="Museum" href="assets/img/museum_Televizor-Electrinica-C431_640x480.jpg" target="_blank"><img loading="lazy" src="assets/img/museum_Televizor-Electrinica-C431_640x480.jpg"/></a></td>
+<td><a data-lightbox="Museum" href="assets/img/museum_Televizor-Unost603_640x480.jpg" target="_blank"><img loading="lazy" src="assets/img/museum_Televizor-Unost603_640x480.jpg"/></a></td>
+</tr>
+</table></div>
+<br/>
+</div></div><div class="cell"><b></b></div><div class="cell"><div>
+<div class="table-wrap"><table class="spec-table">
+<tr>
+<td><a data-lightbox="Museum" href="assets/img/museum_87_Televizor-Rovesnik_640x480.jpg" target="_blank"><img loading="lazy" src="assets/img/museum_87_Televizor-Rovesnik_640x480.jpg"/></a></td>
+<td><a data-lightbox="Museum" href="assets/img/museum_Televizor-Electronica407_640x480.jpg" target="_blank"><img loading="lazy" src="assets/img/museum_Televizor-Electronica407_640x480.jpg"/></a></td>
+<td><a data-lightbox="Museum" href="assets/img/museum_Diaproektor_640x480.jpg" target="_blank"><img loading="lazy" src="assets/img/museum_Diaproektor_640x480.jpg"/></a></td>
+<td><a data-lightbox="Museum" href="assets/img/museum_Diaproektor-Ekran_640x480.jpg" target="_blank"><img loading="lazy" src="assets/img/museum_Diaproektor-Ekran_640x480.jpg"/></a></td>
+<td><a data-lightbox="Museum" href="assets/img/museum_77_Fotoapparat-Lubitel_640x480.jpg" target="_blank"><img loading="lazy" src="assets/img/museum_77_Fotoapparat-Lubitel_640x480.jpg"/></a></td>
+<td><a data-lightbox="Museum" href="assets/img/museum_78_Fotoapparat-Zorkiy_640x480.jpg" target="_blank"><img loading="lazy" src="assets/img/museum_78_Fotoapparat-Zorkiy_640x480.jpg"/></a></td>
+</tr>
+</table></div>
+<br/>
+</div></div><div class="cell"><b></b></div><div class="cell"><div>
+<div class="table-wrap"><table class="spec-table">
+<tr>
+<td><a data-lightbox="Museum" href="assets/img/museum_79_Fotoapparat-FED3_640x480.jpg" target="_blank"><img loading="lazy" src="assets/img/museum_79_Fotoapparat-FED3_640x480.jpg"/></a></td>
+<td><a data-lightbox="Museum" href="assets/img/museum_Fotoapparat_FED-3_640x480.jpg" target="_blank"><img loading="lazy" src="assets/img/museum_Fotoapparat_FED-3_640x480.jpg"/></a></td>
+<td><a data-lightbox="Museum" href="assets/img/museum_Fotoapparat_FED_5V_640x480.jpg" target="_blank"><img loading="lazy" src="assets/img/museum_Fotoapparat_FED_5V_640x480.jpg"/></a></td>
+<td><a data-lightbox="Museum" href="assets/img/museum_80_Fotoapparat-Zenit_ET_640x480.jpg" target="_blank"><img loading="lazy" src="assets/img/museum_80_Fotoapparat-Zenit_ET_640x480.jpg"/></a></td>
+<td><a data-lightbox="Museum" href="assets/img/museum_Fotoapparat_Zenit3M_640x480.jpg" target="_blank"><img loading="lazy" src="assets/img/museum_Fotoapparat_Zenit3M_640x480.jpg"/></a></td>
+<td><a data-lightbox="Museum" href="assets/img/museum_Fotoapparat_ZenitET_640x480.jpg" target="_blank"><img loading="lazy" src="assets/img/museum_Fotoapparat_ZenitET_640x480.jpg"/></a></td>
+</tr>
+</table></div>
+<br/>
+</div></div><div class="cell"><b></b></div><div class="cell"><div>
+<div class="table-wrap"><table class="spec-table">
+<tr>
+<td><a data-lightbox="Museum" href="assets/img/museum_81_Fotoapparat-Vilia_640x480.jpg" target="_blank"><img loading="lazy" src="assets/img/museum_81_Fotoapparat-Vilia_640x480.jpg"/></a></td>
+<td><a data-lightbox="Museum" href="assets/img/museum_Fotoapparat_Smena8m_640x480.jpg" target="_blank"><img loading="lazy" src="assets/img/museum_Fotoapparat_Smena8m_640x480.jpg"/></a></td>
+<td><a data-lightbox="Museum" href="assets/img/museum_Fotoapparat-SmenaSimvol_640x480.jpg" target="_blank"><img loading="lazy" src="assets/img/museum_Fotoapparat-SmenaSimvol_640x480.jpg"/></a></td>
+<td><a data-lightbox="Museum" href="assets/img/museum_Fotoapparat_Chayka_640x480.jpg" target="_blank"><img loading="lazy" src="assets/img/museum_Fotoapparat_Chayka_640x480.jpg"/></a></td>
+<td><a data-lightbox="Museum" href="assets/img/museum_Fotoapparat_Agat18K_640x480.jpg" target="_blank"><img loading="lazy" src="assets/img/museum_Fotoapparat_Agat18K_640x480.jpg"/></a></td>
+<td><a data-lightbox="Museum" href="assets/img/museum_Fotoapparat-Polaroid636_640x480.jpg" target="_blank"><img loading="lazy" src="assets/img/museum_Fotoapparat-Polaroid636_640x480.jpg"/></a></td>
+</tr>
+</table></div>
+<br/>
+</div></div><div class="cell"><b></b></div><div class="cell"><div>
+<div class="table-wrap"><table class="spec-table">
+<tr>
+<td><a data-lightbox="Museum" href="assets/img/museum_Fotoexponometr_640x480.jpg" target="_blank"><img loading="lazy" src="assets/img/museum_Fotoexponometr_640x480.jpg"/></a></td>
+<td><a data-lightbox="Museum" href="assets/img/museum_Fotovspyshka-Electronica-FE27_640x480.jpg" target="_blank"><img loading="lazy" src="assets/img/museum_Fotovspyshka-Electronica-FE27_640x480.jpg"/></a></td>
+<td><a data-lightbox="Museum" href="assets/img/museum_Shtativ_640x480.jpg" target="_blank"><img loading="lazy" src="assets/img/museum_Shtativ_640x480.jpg"/></a></td>
+<td><a data-lightbox="Museum" href="assets/img/museum_82_Kinocamera-Sport3_640x480.jpg" target="_blank"><img loading="lazy" src="assets/img/museum_82_Kinocamera-Sport3_640x480.jpg"/></a></td>
+<td><a data-lightbox="Museum" href="assets/img/museum_83_Kinocamera-Kvartz_640x480.jpg" target="_blank"><img loading="lazy" src="assets/img/museum_83_Kinocamera-Kvartz_640x480.jpg"/></a></td>
+<td><a data-lightbox="Museum" href="assets/img/museum_84_Kinocamera-Ekran3_640x480.jpg" target="_blank"><img loading="lazy" src="assets/img/museum_84_Kinocamera-Ekran3_640x480.jpg"/></a></td>
+</tr>
+</table></div>
+<br/>
+</div></div><div class="cell"><b></b></div><div class="cell"><div>
+<div class="table-wrap"><table class="spec-table">
+<tr>
+<td><a data-lightbox="Museum" href="assets/img/museum_99_Dalnomer-RD-2-56_640x480.jpg" target="_blank"><img loading="lazy" src="assets/img/museum_99_Dalnomer-RD-2-56_640x480.jpg"/></a></td>
+<td><a data-lightbox="Museum" href="assets/img/museum_Kompas_640x480.jpg" target="_blank"><img loading="lazy" src="assets/img/museum_Kompas_640x480.jpg"/></a></td>
+<td><a data-lightbox="Museum" href="assets/img/museum_Svistok-bozmansky_640x480.jpg" target="_blank"><img loading="lazy" src="assets/img/museum_Svistok-bozmansky_640x480.jpg"/></a></td>
+<td><a data-lightbox="Museum" href="assets/img/museum_Astrolyabia_640x480.jpg" target="_blank"><img loading="lazy" src="assets/img/museum_Astrolyabia_640x480.jpg"/></a></td>
+<td><a data-lightbox="Museum" href="assets/img/museum_Giroskop_640x480.jpg" target="_blank"><img loading="lazy" src="assets/img/museum_Giroskop_640x480.jpg"/></a></td>
+<td><a data-lightbox="Museum" href="assets/img/museum_Fonar-universlany_640x480.jpg" target="_blank"><img loading="lazy" src="assets/img/museum_Fonar-universlany_640x480.jpg"/></a></td>
+</tr></table></div>
+<br/>
+</div></div><div class="cell"><b></b></div><div class="cell"><div>
+<div class="table-wrap"><table class="spec-table">
+<tr>
+<td><a data-lightbox="Museum" href="assets/img/museum_Telefonny-apparat-Siemens_640x480.jpg" target="_blank"><img loading="lazy" src="assets/img/museum_Telefonny-apparat-Siemens_640x480.jpg"/></a></td>
+<td><a data-lightbox="Museum" href="assets/img/museum_Telefonny-apparat-TA57_640x480.jpg" target="_blank"><img loading="lazy" src="assets/img/museum_Telefonny-apparat-TA57_640x480.jpg"/></a></td>
+<td><a data-lightbox="Museum" href="assets/img/museum_Telefonny-apparat-KD6_640x480.jpg" target="_blank"><img loading="lazy" src="assets/img/museum_Telefonny-apparat-KD6_640x480.jpg"/></a></td>
+<td><a data-lightbox="Museum" href="assets/img/museum_Telefonny-apparat-VEF-TA-48_640x480.jpg" target="_blank"><img loading="lazy" src="assets/img/museum_Telefonny-apparat-VEF-TA-48_640x480.jpg"/></a></td>
+<td><a data-lightbox="Museum" href="assets/img/museum_Telefonny-apparat-P170_640x480.jpg" target="_blank"><img loading="lazy" src="assets/img/museum_Telefonny-apparat-P170_640x480.jpg"/></a></td>
+<td><a data-lightbox="Museum" href="assets/img/museum_Telefonny-apparat-GE_640x480.jpg" target="_blank"><img loading="lazy" src="assets/img/museum_Telefonny-apparat-GE_640x480.jpg"/></a></td>
+</tr>
+</table></div>
+<br/>
+</div></div><div class="cell"><b></b></div><div class="cell"><div>
+<div class="table-wrap"><table class="spec-table">
+<tr>
+<td><a data-lightbox="Museum" href="assets/img/museum_Telefonny-apparat-Telur201_640x480.jpg" target="_blank"><img loading="lazy" src="assets/img/museum_Telefonny-apparat-Telur201_640x480.jpg"/></a></td>
+<td><a data-lightbox="Museum" href="assets/img/museum_Telefonny-apparat-PanasonicKXTC1451B_640x480.jpg" target="_blank"><img loading="lazy" src="assets/img/museum_Telefonny-apparat-PanasonicKXTC1451B_640x480.jpg"/></a></td>
+<td><a data-lightbox="Museum" href="assets/img/museum_Telefonny-apparat_640x480.jpg" target="_blank"><img loading="lazy" src="assets/img/museum_Telefonny-apparat_640x480.jpg"/></a></td>
+<td><a data-lightbox="Museum" href="assets/img/museum_Chasy_mayatnik_640x480.jpg" target="_blank"><img loading="lazy" src="assets/img/museum_Chasy_mayatnik_640x480.jpg"/></a></td>
+<td><a data-lightbox="Museum" href="assets/img/museum_Shveynaya-mashinka-Singer_640x480.jpg" target="_blank"><img loading="lazy" src="assets/img/museum_Shveynaya-mashinka-Singer_640x480.jpg"/></a></td>
+<td><a data-lightbox="Museum" href="assets/img/museum_Metronom_640x480.jpg" target="_blank"><img loading="lazy" src="assets/img/museum_Metronom_640x480.jpg"/></a></td></tr>
+</table></div>
+<br/>
+</div></div><div class="cell"><b></b></div><div class="cell"><div>
+<div class="table-wrap"><table class="spec-table">
+<tr>
+<td><a data-lightbox="Museum" href="assets/img/museum_Pechatnaya_mashinka_Leningrad_640x480.jpg" target="_blank"><img loading="lazy" src="assets/img/museum_Pechatnaya_mashinka_Leningrad_640x480.jpg"/></a></td>
+<td><a data-lightbox="Museum" href="assets/img/museum_Pechatnaya_mashinka_Undervud_640x480.jpg" target="_blank"><img loading="lazy" src="assets/img/museum_Pechatnaya_mashinka_Undervud_640x480.jpg"/></a></td>
+<td><a data-lightbox="Museum" href="assets/img/museum_92_Pechatnaya-mashinka-Lubava_640x480.jpg" target="_blank"><img loading="lazy" src="assets/img/museum_92_Pechatnaya-mashinka-Lubava_640x480.jpg"/></a></td>
+<td><a data-lightbox="Museum" href="assets/img/museum_Pechatnaya_mashinka_Lubava_2_640x480.jpg" target="_blank"><img loading="lazy" src="assets/img/museum_Pechatnaya_mashinka_Lubava_2_640x480.jpg"/></a></td>
+<td><a data-lightbox="Museum" href="assets/img/museum_Pechatnaya_mashinka_Bashkiria_640x480.jpg" target="_blank"><img loading="lazy" src="assets/img/museum_Pechatnaya_mashinka_Bashkiria_640x480.jpg"/></a></td>
+<td><a data-lightbox="Museum" href="assets/img/museum_Pechatnaya_mashinka_Olivetti-lettera-36C_640x480.jpg" target="_blank"><img loading="lazy" src="assets/img/museum_Pechatnaya_mashinka_Olivetti-lettera-36C_640x480.jpg"/></a></td>
+</tr>
+</table></div>
+<br/>
+</div></div><div class="cell"><b></b></div><div class="cell"><div>
+<div class="table-wrap"><table class="spec-table">
+<tr>
+<td><a data-lightbox="Museum" href="assets/img/museum_102_royal_640x480.jpg" target="_blank"><img loading="lazy" src="assets/img/museum_102_royal_640x480.jpg"/></a></td>
+<td><a data-lightbox="Museum" href="assets/img/museum_103_Akkordeon-Horch_640x480.jpg" target="_blank"><img loading="lazy" src="assets/img/museum_103_Akkordeon-Horch_640x480.jpg"/></a></td>
+<td><a data-lightbox="Museum" href="assets/img/museum_104_Bajan-Kirov_640x480.jpg" target="_blank"><img loading="lazy" src="assets/img/museum_104_Bajan-Kirov_640x480.jpg"/></a></td>
+<td><a data-lightbox="Museum" href="assets/img/museum_105_Bajan-Tembr_640x480.jpg" target="_blank"><img loading="lazy" src="assets/img/museum_105_Bajan-Tembr_640x480.jpg"/></a></td>
+<td><a data-lightbox="Museum" href="assets/img/museum_Akkordeon-Voshod_640x480.jpg" target="_blank"><img loading="lazy" src="assets/img/museum_Akkordeon-Voshod_640x480.jpg"/></a></td>
+<td><a data-lightbox="Museum" href="assets/img/museum_Akkordeon-Malysh_640x480.jpg" target="_blank"><img loading="lazy" src="assets/img/museum_Akkordeon-Malysh_640x480.jpg"/></a></td>
+</tr>
+</table></div>
+<br/>
+</div></div><div class="cell"><b></b></div><div class="cell"><div>
+<div class="table-wrap"><table class="spec-table">
+<tr>
+<a href="https://www.elcus.ru/files/other/Museum list.pdf">Полный список экспонатов нашего музея на 12.03.2019.</a>
+</tr>
+<br/>
+<tr>
+<td><b></b></td>
+<td><div><a href="#top">В начало</a></div></td></tr>
+</table></div>
+</div></div></div></div>
+<div class="flat"></div>
+<div class="flat"><div class="cell">
+<a href="sitemap.html">[Карта сайта]</a> <a href="news.html">[Новости]</a> <a href="boards.html">[Платы]</a> <a href="pribors.html">[Приборы]</a> <a href="komplect.html">[Комплектующие]</a> <a href="price.html">[Прайс-лист]</a> <a href="soft.html">[Soft]</a> <a href="contact.html">[Координаты]</a></div></div>
+</div></article>
+</div>
+</main>
+
+<section class="cta-band reveal">
+  <div class="container cta-in">
+    <div>
+      <h2>Поможем подобрать решение</h2>
+      <p>Расскажите о вашей задаче — подберём платы и приборы под ваш проект.</p>
+    </div>
+    <div class="cta-actions">
+      <a class="btn btn-light" href="mailto:mail@elcus.ru">Написать на mail@elcus.ru</a>
+      <a class="btn btn-ghost-light" href="tel:+78126101884">+7 (812) 610-18-84</a>
+    </div>
+  </div>
+</section>
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-col footer-brand">
+      <div class="logo logo-inv">
+        <svg class="logo-mark" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+  <defs>
+    <linearGradient id="elgf" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#d9f4e3"/>
+      <stop offset="1" stop-color="#8fdcab"/>
+    </linearGradient>
+  </defs>
+  <rect x="13" y="13" width="22" height="22" rx="5.5" stroke="url(#elgf)" stroke-width="2.2"/>
+  <rect x="16.4" y="16.4" width="15.2" height="15.2" rx="3.6" stroke="url(#elgf)" stroke-width="1.3"/>
+  <path d="M25.4 18.6l-5.6 7.3h3.7l-2.4 5.6 6.6-8h-3.9l1.6-4.9z" fill="url(#elgf)"/>
+  <g stroke="url(#elgf)" stroke-width="1.8" stroke-linecap="round">
+    <path d="M19 13V8.5M24 13V6.5M29 13V8.5"/>
+    <path d="M19 35v4.5M24 35v6.5M29 35v4.5"/>
+    <path d="M13 19H8.5M13 24H6.5M13 29H8.5"/>
+    <path d="M35 19h4.5M35 24h6.5M35 29h4.5"/>
+  </g>
+  <g fill="url(#elgf)">
+    <circle cx="19" cy="7" r="1.7"/><circle cx="24" cy="5" r="1.7"/><circle cx="29" cy="7" r="1.7"/>
+    <circle cx="19" cy="41" r="1.7"/><circle cx="24" cy="43" r="1.7"/><circle cx="29" cy="41" r="1.7"/>
+    <circle cx="7" cy="19" r="1.7"/><circle cx="5" cy="24" r="1.7"/><circle cx="7" cy="29" r="1.7"/>
+    <circle cx="41" cy="19" r="1.7"/><circle cx="43" cy="24" r="1.7"/><circle cx="41" cy="29" r="1.7"/>
+  </g>
+</svg>
+        <span class="logo-text">ЭЛКУС<small>электронная компания</small></span>
+      </div>
+      <p>Интерфейсные устройства, платы, контроллеры и принадлежности индустриальных, бортовых и встроенных систем управления, контроля и сбора данных.</p>
+      <p class="f-since">Разработка и производство с 1991 года · Санкт-Петербург</p>
+    </div>
+    <div class="footer-col">
+      <h4>Продукция</h4>
+      <a href="boards.html">Платы</a>
+      <a href="pribors.html">Приборы и ПО</a>
+      <a href="komplect.html">Комплектующие</a>
+      <a href="price.html">Прайс-лист</a>
+      <a href="indicators.html">Индикаторы</a><a href="gosttest.html">Тестирование по ГОСТ Р 51765-2001</a>
+    </div>
+    <div class="footer-col">
+      <h4>Информация</h4>
+      <a href="about.html">О компании</a>
+      <a href="news.html">Новости</a>
+      <a href="soft.html">Программное обеспечение</a>
+      <a href="links.html">Ссылки</a>
+      <a href="sitemap.html">Карта сайта</a>
+      <a href="museum.html">Музей ретро-электроники</a>
+    </div>
+    <div class="footer-col footer-contacts">
+      <h4>Контакты</h4>
+      <p>196128, Россия, г. Санкт-Петербург, Московский район, ул. Благодатная, д. 10, стр. 1</p>
+      <p><a href="tel:+78126101884">+7 (812) 610-18-84</a> (многоканальный)</p>
+      <p><a href="mailto:mail@elcus.ru">mail@elcus.ru</a></p>
+      <p class="muted">Пн–Чт 8:00–17:00, Пт 8:00–14:30 (мск)</p>
+    </div>
+  </div>
+  <div class="container footer-bottom">
+    <span><svg class="tree-mark" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 1.5l4.5 6.5h-2.2l4 5.8h-2.6l4.3 6.2h-7v3h-2v-3H4l4.3-6.2H5.7l4-5.8H7.5z"/></svg> © 1991–2026 АО «Электронная компания «Элкус»</span>
+    <span class="muted">Концепт визуального обновления сайта</span>
+  </div>
+</footer>
+<button class="to-top" id="toTop" aria-label="Наверх"><svg viewBox="0 0 16 16"><path d="M8 13V3M3.5 7.5L8 3l4.5 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+
+<script src="assets/main.js"></script>
+</body>
+</html>
